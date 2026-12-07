@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=421521de-0700-442a-8e84-ffbfe9a6e072
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta property="og:image" content="https://openstem-initiative.netlify.app/.netlify/og-image/9d67430e529f47f389d4de8f8e25aedf.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC build compatibility checker | OpenSTEM Initiative</title>
+<meta name="description" content="Rule-based first check of CPU socket, RAM type, form factor, clearances and power supply size for a desktop PC build.">
+<meta name="theme-color" content="#0B2545">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenSTEM Initiative">
+<meta property="og:title" content="PC build compatibility checker | OpenSTEM Initiative">
+<meta property="og:description" content="Rule-based first check of CPU socket, RAM type, form factor, clearances and power supply size for a desktop PC build.">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/pc-compatibility-checker.js" defer></script>
+</head>
+<body id="top" class="layout-page tool-page" data-root="../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="topbar"><div class="wrap"><p>Knowledge without barriers.</p><p>Independent student-led educational project</p></div></div>
+<header class="site-header"><div class="wrap">
+  <a class='brand' href='/'><img src="../assets/brand/logo.svg" alt="OpenSTEM Initiative home" width="413" height="96"></a>
+  <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <div class="site-menu" id="site-menu">
+    <form class="header-search" action="../search.html" method="get" role="search">
+      <label class="sr-only" for="header-q">Search this site</label>
+      <input type="search" id="header-q" name="q" placeholder="Search the site">
+      <button type="submit">Search</button>
+    </form>
+    <nav aria-label="Main"><ul><li><a href='/library'>Library</a></li><li><a href='/hardware/'>Hardware</a></li><li><a href='/electronics/'>Electronics</a></li><li><a href='/linux/'>Linux</a></li><li><a href='/engineering/'>Engineering</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a aria-current='page' href='/tools'>Tools</a></li><li><a href='/downloads'>Downloads</a></li><li><a href='/about'>About</a></li></ul></nav>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="page-head"><div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href='/'>Home</a></li><li><a href='/tools'>Learning tools</a></li><li aria-current="page">PC build compatibility checker</li></ol></nav><h1>PC build compatibility checker</h1><p class="lead">Answer a few questions about the parts you are considering. The checker applies simple rules and tells you what to double-check. It has no product database.</p></div></div>
+<div class="wrap content">
+<noscript><div class="callout"><p>This tool needs JavaScript. Nothing is sent anywhere: the calculation happens in your browser, and the guides still explain the ideas in words.</p></div></noscript>
+<form id="pc-form">
+<div class="tool-grid">
+<section class="panel" aria-labelledby="p1">
+<h2 id="p1">1. Processor and motherboard</h2>
+<div class="tool-fields">
+<div class="field"><label for="cpuSocket">CPU socket</label><select id="cpuSocket"><option value="">Choose…</option></select></div>
+<div class="field"><label for="boardSocket">Motherboard socket</label><select id="boardSocket"><option value="">Choose…</option></select></div>
+</div>
+<div class="tool-fields">
+<div class="field"><label for="boardMem">Memory type the board uses</label><select id="boardMem"><option value="">Choose…</option><option>DDR4</option><option>DDR5</option></select></div>
+<div class="field"><label for="ramType">Memory type of your RAM kit</label><select id="ramType"><option value="">Choose…</option><option>DDR4</option><option>DDR5</option></select></div>
+</div>
+<p class="hint">Sockets and memory types are on the CPU and motherboard product pages, usually in a "specifications" list.</p>
+</section>
+<section class="panel" aria-labelledby="p2">
+<h2 id="p2">2. Case and clearances</h2>
+<div class="tool-fields">
+<div class="field"><label for="boardSize">Motherboard size</label><select id="boardSize"><option value="">Choose…</option><option>Mini-ITX</option><option>Micro-ATX</option><option>ATX</option><option>E-ATX</option></select></div>
+<div class="field"><label for="caseSize">Largest board the case supports</label><select id="caseSize"><option value="">Choose…</option><option>Mini-ITX</option><option>Micro-ATX</option><option>ATX</option><option>E-ATX</option></select></div>
+</div>
+<div class="tool-fields">
+<div class="field"><label for="gpuLen">Graphics card length (mm)</label><input id="gpuLen" type="number" inputmode="decimal" min="0" step="any" placeholder="" value=""></div>
+<div class="field"><label for="caseGpuMax">Case max GPU length (mm)</label><input id="caseGpuMax" type="number" inputmode="decimal" min="0" step="any" placeholder="" value=""></div>
+</div>
+<div class="tool-fields">
+<div class="field"><label for="coolerH">CPU cooler height (mm)</label><input id="coolerH" type="number" inputmode="decimal" min="0" step="any" placeholder="" value=""><span class="hint">Air coolers only</span></div>
+<div class="field"><label for="caseCoolerMax">Case max cooler height (mm)</label><input id="caseCoolerMax" type="number" inputmode="decimal" min="0" step="any" placeholder="" value=""></div>
+</div>
+</section>
+<section class="panel" aria-labelledby="p3">
+<h2 id="p3">3. Power</h2>
+<div class="tool-fields">
+<div class="field"><label for="cpuW">CPU power (W)</label><input id="cpuW" type="number" inputmode="decimal" min="0" step="any" placeholder="" value=""><span class="hint">Use the maker's maximum power / TDP</span></div>
+<div class="field"><label for="gpuW">Graphics card power (W)</label><input id="gpuW" type="number" inputmode="decimal" min="0" step="any" placeholder="" value=""><span class="hint">Leave blank if no graphics card</span></div>
+</div>
+<div class="tool-fields">
+<div class="field"><label for="ramSticks">RAM sticks</label><input id="ramSticks" type="number" inputmode="decimal" min="0" step="any" placeholder="" value="2"></div>
+<div class="field"><label for="ssds">SSDs / M.2 drives</label><input id="ssds" type="number" inputmode="decimal" min="0" step="any" placeholder="" value="1"></div>
+<div class="field"><label for="hdds">Hard drives</label><input id="hdds" type="number" inputmode="decimal" min="0" step="any" placeholder="" value="0"></div>
+<div class="field"><label for="fans">Case fans</label><input id="fans" type="number" inputmode="decimal" min="0" step="any" placeholder="" value="3"></div>
+</div>
+<div class="tool-fields">
+<div class="field"><label for="psuW">Power supply size you have in mind (W)</label><input id="psuW" type="number" inputmode="decimal" min="0" step="any" placeholder="" value=""><span class="hint">Optional</span></div>
+</div>
+</section>
+</div>
+<div class="actions no-print"><button type="reset" class="button secondary">Clear all</button><button type="button" class="button secondary" data-print>Print results</button></div>
+</form>
+
+<section aria-labelledby="res-h">
+<h2 id="res-h">Results</h2>
+<p class="summary" id="summary" role="status" aria-live="polite"></p>
+<ul class="status-list" id="results"></ul>
+</section>
+
+<div class="callout safety">
+<span class="label">What this tool cannot check</span>
+<p>This is a first-pass rule check, not a guarantee, and it has no product database. Before you buy, also confirm:</p>
+<ul>
+<li>the board's CPU support list and BIOS version for your exact CPU;</li>
+<li>the board's supported RAM speeds and capacity;</li>
+<li>that your cooler's mounting kit supports your CPU socket;</li>
+<li>that the case has room for fans or radiators and for the power supply's size (ATX or SFX);</li>
+<li>the graphics card's power connectors and the cables your power supply provides;</li>
+<li>how many M.2 and SATA slots the board has and whether using one disables another.</li>
+</ul>
+<p>The power estimate uses simple allowances (board 40 W, RAM 5 W per stick, SSD 5 W, hard drive 10 W, fan 3 W) and a 30% headroom rule of thumb. These are rough planning numbers chosen for this tool, not measurements or an industry standard. Use the maker's recommendations when they exist.</p>
+</div>
+<p>Learn more: <a href="/hardware/build-a-pc">Build a PC, step by step</a> and the <a href="/downloads#pc-build-checklist">PC build checklist</a>.</p>
+
+<nav class="pager" aria-label="More tools"><a class='prev' href='/tools'><span>Learning tools</span>All calculators and tools</a><a class='next' href='/tools/print-cost-estimator'><span>Next tool</span>3D print cost and time estimator</a></nav>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-about"><img src="../assets/brand/logo-reversed.svg" alt="" width="413" height="96" loading="lazy">
+    <p><strong>Knowledge without barriers.</strong></p><p>OpenSTEM Initiative is an independent, student-led educational project. It is not a registered charity or company, and it is not affiliated with or endorsed by any organization it links to.</p></div>
+  <nav aria-label="Learn"><h2>Learn</h2><ul><li><a href='/library'>Resource library</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Learning tools</a></li><li><a href='/downloads'>Downloads</a></li></ul></nav><nav aria-label="Topics"><h2>Topics</h2><ul><li><a href='/hardware/'>Computer hardware</a></li><li><a href='/electronics/'>Electronics and ESP32</a></li><li><a href='/linux/'>Linux and homelab</a></li><li><a href='/engineering/'>Engineering and 3D printing</a></li></ul></nav><nav aria-label="The initiative"><h2>The initiative</h2><ul><li><a href='/about'>About</a></li><li><a href='/updates'>Updates and progress</a></li><li><a href='/sources'>Sources</a></li><li><a href='/brand'>Brand</a></li><li><a href='/privacy'>Privacy and accessibility</a></li></ul></nav>
+</div><div class="wrap footer-base"><p>© 2026 OpenSTEM Initiative. Version 1.0, updated <time datetime="2026-11-27">November 27, 2026</time>.</p>
+<p><a href="#top">Back to top</a></p></div></footer>
+</body>
+</html>

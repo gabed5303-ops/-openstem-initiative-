@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=421521de-0700-442a-8e84-ffbfe9a6e072
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta property="og:image" content="https://openstem-initiative.netlify.app/.netlify/og-image/9d67430e529f47f389d4de8f8e25aedf.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide progress tracker | OpenSTEM Initiative</title>
+<meta name="description" content="Tick off the OpenSTEM guides you have finished. Saved only in your own browser.">
+<meta name="theme-color" content="#0B2545">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenSTEM Initiative">
+<meta property="og:title" content="Guide progress tracker | OpenSTEM Initiative">
+<meta property="og:description" content="Tick off the OpenSTEM guides you have finished. Saved only in your own browser.">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/progress-tracker.js" defer></script>
+</head>
+<body id="top" class="layout-page tool-page" data-root="../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="topbar"><div class="wrap"><p>Knowledge without barriers.</p><p>Independent student-led educational project</p></div></div>
+<header class="site-header"><div class="wrap">
+  <a class='brand' href='/'><img src="../assets/brand/logo.svg" alt="OpenSTEM Initiative home" width="413" height="96"></a>
+  <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <div class="site-menu" id="site-menu">
+    <form class="header-search" action="../search.html" method="get" role="search">
+      <label class="sr-only" for="header-q">Search this site</label>
+      <input type="search" id="header-q" name="q" placeholder="Search the site">
+      <button type="submit">Search</button>
+    </form>
+    <nav aria-label="Main"><ul><li><a href='/library'>Library</a></li><li><a href='/hardware/'>Hardware</a></li><li><a href='/electronics/'>Electronics</a></li><li><a href='/linux/'>Linux</a></li><li><a href='/engineering/'>Engineering</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a aria-current='page' href='/tools'>Tools</a></li><li><a href='/downloads'>Downloads</a></li><li><a href='/about'>About</a></li></ul></nav>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="page-head"><div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href='/'>Home</a></li><li><a href='/tools'>Learning tools</a></li><li aria-current="page">Progress tracker</li></ol></nav><h1>Progress tracker</h1><p class="lead">Tick off guides as you finish them. Your progress is saved only in this browser. There is no account and nothing is sent anywhere.</p></div></div>
+<div class="wrap content">
+<noscript><div class="callout"><p>This tool needs JavaScript. Nothing is sent anywhere: the calculation happens in your browser, and the guides still explain the ideas in words.</p></div></noscript>
+<div class="callout" role="note">
+<span class="label">Private by design</span>
+<p>Your ticks are stored in this browser only (localStorage), on this device. Nothing is sent to a server, and there are no cookies or accounts. If you clear your browser's site data or use another device, the ticks will not follow you. Use Export to keep a backup.</p>
+</div>
+<div class="callout safety" id="storage-warning" hidden>
+<span class="label">Saving is turned off</span>
+<p>This browser is blocking local storage (private mode or strict settings), so your ticks will be lost when you close the page. You can still use Export to keep a backup file.</p>
+</div>
+
+<section class="panel overall" aria-labelledby="ov-h">
+<h2 id="ov-h">Overall progress</h2>
+<p id="overall-text" role="status" aria-live="polite"></p>
+<progress id="overall-bar" max="12" value="0" aria-labelledby="ov-h"></progress>
+<p id="complete-msg" hidden><strong>All guides finished.</strong> Nice work. Try a project from the guides or build something of your own.</p>
+</section>
+
+<div class="tool-grid" id="subjects"></div>
+
+<section class="panel" aria-labelledby="bk-h">
+<h2 id="bk-h">Back up or move your progress</h2>
+<p>Export creates a small text file you can keep. To restore it or move to another browser, paste the text below and choose Import.</p>
+<div class="actions no-print">
+<button type="button" class="button" id="export">Export</button>
+<button type="button" id="import" class="button secondary">Import from text</button>
+<button type="button" id="reset" class="button secondary">Clear all ticks</button>
+<button type="button" class="button secondary" data-print>Print</button>
+</div>
+<div class="field">
+<label for="io-text">Backup text</label>
+<textarea id="io-text" spellcheck="false" autocomplete="off"></textarea>
+</div>
+<p class="hint" id="io-status" role="status" aria-live="polite"></p>
+</section>
+
+<nav class="pager" aria-label="More tools"><a class='prev' href='/tools'><span>Learning tools</span>All calculators and tools</a><a class='next' href='/tools/logic-gate-simulator'><span>Next tool</span>Logic gate simulator</a></nav>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-about"><img src="../assets/brand/logo-reversed.svg" alt="" width="413" height="96" loading="lazy">
+    <p><strong>Knowledge without barriers.</strong></p><p>OpenSTEM Initiative is an independent, student-led educational project. It is not a registered charity or company, and it is not affiliated with or endorsed by any organization it links to.</p></div>
+  <nav aria-label="Learn"><h2>Learn</h2><ul><li><a href='/library'>Resource library</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Learning tools</a></li><li><a href='/downloads'>Downloads</a></li></ul></nav><nav aria-label="Topics"><h2>Topics</h2><ul><li><a href='/hardware/'>Computer hardware</a></li><li><a href='/electronics/'>Electronics and ESP32</a></li><li><a href='/linux/'>Linux and homelab</a></li><li><a href='/engineering/'>Engineering and 3D printing</a></li></ul></nav><nav aria-label="The initiative"><h2>The initiative</h2><ul><li><a href='/about'>About</a></li><li><a href='/updates'>Updates and progress</a></li><li><a href='/sources'>Sources</a></li><li><a href='/brand'>Brand</a></li><li><a href='/privacy'>Privacy and accessibility</a></li></ul></nav>
+</div><div class="wrap footer-base"><p>© 2026 OpenSTEM Initiative. Version 1.0, updated <time datetime="2026-11-27">November 27, 2026</time>.</p>
+<p><a href="#top">Back to top</a></p></div></footer>
+</body>
+</html>

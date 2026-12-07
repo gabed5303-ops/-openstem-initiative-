@@ -15,7 +15,7 @@ OpenSTEM Initiative is an independent, student-led educational project. It is no
 This is a static HTML, CSS, and JavaScript site (no build step, no framework). Version 1.0 includes:
 
 - 12 original guides across four subjects: computer hardware, electronics and ESP32, Linux and homelab, and engineering and 3D printing
-- A searchable library, quizzes, learning tools (calculators), and printable worksheets plus example code
+- A searchable library, quizzes, learning tools (calculators, simulators and a browser-only progress tracker), and printable worksheets plus example code
 - Supporting pages for sources, updates, brand, privacy, and downloads
 
 ## How to preview locally

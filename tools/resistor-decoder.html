@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=421521de-0700-442a-8e84-ffbfe9a6e072
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta property="og:image" content="https://openstem-initiative.netlify.app/.netlify/og-image/9d67430e529f47f389d4de8f8e25aedf.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resistor color-code decoder | OpenSTEM Initiative</title>
+<meta name="description" content="Decode 4-band and 5-band resistor colors into a value, or turn a value into colors.">
+<meta name="theme-color" content="#0B2545">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenSTEM Initiative">
+<meta property="og:title" content="Resistor color-code decoder | OpenSTEM Initiative">
+<meta property="og:description" content="Decode 4-band and 5-band resistor colors into a value, or turn a value into colors.">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/resistor-decoder.js" defer></script>
+</head>
+<body id="top" class="layout-page tool-page" data-root="../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="topbar"><div class="wrap"><p>Knowledge without barriers.</p><p>Independent student-led educational project</p></div></div>
+<header class="site-header"><div class="wrap">
+  <a class='brand' href='/'><img src="../assets/brand/logo.svg" alt="OpenSTEM Initiative home" width="413" height="96"></a>
+  <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <div class="site-menu" id="site-menu">
+    <form class="header-search" action="../search.html" method="get" role="search">
+      <label class="sr-only" for="header-q">Search this site</label>
+      <input type="search" id="header-q" name="q" placeholder="Search the site">
+      <button type="submit">Search</button>
+    </form>
+    <nav aria-label="Main"><ul><li><a href='/library'>Library</a></li><li><a href='/hardware/'>Hardware</a></li><li><a href='/electronics/'>Electronics</a></li><li><a href='/linux/'>Linux</a></li><li><a href='/engineering/'>Engineering</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a aria-current='page' href='/tools'>Tools</a></li><li><a href='/downloads'>Downloads</a></li><li><a href='/about'>About</a></li></ul></nav>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="page-head"><div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href='/'>Home</a></li><li><a href='/tools'>Learning tools</a></li><li aria-current="page">Resistor color-code decoder</li></ol></nav><h1>Resistor color-code decoder</h1><p class="lead">Work out a resistor's value from its colored bands, or find the bands for a value. Works for 4-band and 5-band resistors.</p></div></div>
+<div class="wrap content">
+<noscript><div class="callout"><p>This tool needs JavaScript. Nothing is sent anywhere: the calculation happens in your browser, and the guides still explain the ideas in words.</p></div></noscript>
+<div class="tool-grid">
+<section class="panel" aria-labelledby="dec-h">
+<h2 id="dec-h">Colors to value</h2>
+<p>Pick the color of each band, reading from the end with the bands closest together. The tolerance band is usually gold or silver and sits apart from the others.</p>
+<form id="d-form" onsubmit="return false">
+<div class="tool-fields">
+<div class="field">
+<label for="d-count">Number of bands</label>
+<select id="d-count"><option value="4">4 bands</option><option value="5">5 bands</option></select>
+</div>
+</div>
+<figure class="resistor-figure"><svg id="d-svg" viewBox="0 0 300 80" role="img" aria-label="Resistor diagram"></svg></figure>
+<div class="tool-fields">
+<div class="field"><label for="d-b1" id="d-b1-l">Band 1</label><select id="d-b1"></select></div>
+<div class="field"><label for="d-b2" id="d-b2-l">Band 2</label><select id="d-b2"></select></div>
+<div class="field" id="d-b3-field" hidden><label for="d-b3" id="d-b3-l">Band 3 (3rd digit)</label><select id="d-b3"></select></div>
+<div class="field"><label for="d-bm" id="d-bm-l">Multiplier</label><select id="d-bm"></select></div>
+<div class="field"><label for="d-bt" id="d-bt-l">Tolerance</label><select id="d-bt"></select></div>
+</div>
+</form>
+<output class="result big" id="d-out" aria-live="polite"></output>
+</section>
+
+<section class="panel" aria-labelledby="enc-h">
+<h2 id="enc-h">Value to colors</h2>
+<p>Type the resistance you want to find the bands for.</p>
+<form id="e-form">
+<div class="tool-fields">
+<div class="field"><label for="e-val">Resistance</label><input id="e-val" type="text" inputmode="decimal" autocomplete="off" value="4.7"></div>
+<div class="field"><label for="e-unit">Unit</label><select id="e-unit"><option value="ohm">Ω (ohms)</option><option value="k" selected>kΩ (kilohms)</option><option value="M">MΩ (megohms)</option></select></div>
+</div>
+<div class="tool-fields">
+<div class="field"><label for="e-count">Number of bands</label><select id="e-count"><option value="4">4 bands</option><option value="5">5 bands</option></select></div>
+<div class="field"><label for="e-tol">Tolerance</label><select id="e-tol"></select></div>
+</div>
+</form>
+<figure class="resistor-figure"><svg id="e-svg" viewBox="0 0 300 80" role="img" aria-label="Resistor diagram"></svg></figure>
+<output class="result big" id="e-out" aria-live="polite"></output>
+</section>
+</div>
+
+<div class="callout safety">
+<span class="label">Check with a meter</span>
+<p>Brown, red and orange are easy to mix up, and old resistors fade. If it matters, measure the resistor with a multimeter with one leg out of the circuit. A reading within the tolerance range means your decoding is right.</p>
+</div>
+
+<h2>Color chart</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Color</th><th scope="col" class="num">Digit</th><th scope="col">Multiplier</th><th scope="col">Tolerance</th></tr></thead>
+<tbody>
+<tr><td>Black</td><td class="num">0</td><td>×1</td><td>–</td></tr>
+<tr><td>Brown</td><td class="num">1</td><td>×10</td><td>±1%</td></tr>
+<tr><td>Red</td><td class="num">2</td><td>×100</td><td>±2%</td></tr>
+<tr><td>Orange</td><td class="num">3</td><td>×1 k</td><td>–</td></tr>
+<tr><td>Yellow</td><td class="num">4</td><td>×10 k</td><td>–</td></tr>
+<tr><td>Green</td><td class="num">5</td><td>×100 k</td><td>±0.5%</td></tr>
+<tr><td>Blue</td><td class="num">6</td><td>×1 M</td><td>±0.25%</td></tr>
+<tr><td>Violet</td><td class="num">7</td><td>×10 M</td><td>±0.1%</td></tr>
+<tr><td>Grey</td><td class="num">8</td><td>×100 M</td><td>±0.05%</td></tr>
+<tr><td>White</td><td class="num">9</td><td>×1 G</td><td>–</td></tr>
+<tr><td>Gold</td><td class="num">–</td><td>×0.1</td><td>±5%</td></tr>
+<tr><td>Silver</td><td class="num">–</td><td>×0.01</td><td>±10%</td></tr>
+</tbody>
+</table>
+</div>
+<p>Learn more: <a href="https://learn.sparkfun.com/tutorials/resistors" rel="noopener">SparkFun: Resistors<span class="ext" aria-hidden="true"> ↗</span></a></p>
+
+<nav class="pager" aria-label="More tools"><a class='prev' href='/tools'><span>Learning tools</span>All calculators and tools</a><a class='next' href='/tools/pc-compatibility-checker'><span>Next tool</span>PC build compatibility checker</a></nav>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-about"><img src="../assets/brand/logo-reversed.svg" alt="" width="413" height="96" loading="lazy">
+    <p><strong>Knowledge without barriers.</strong></p><p>OpenSTEM Initiative is an independent, student-led educational project. It is not a registered charity or company, and it is not affiliated with or endorsed by any organization it links to.</p></div>
+  <nav aria-label="Learn"><h2>Learn</h2><ul><li><a href='/library'>Resource library</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Learning tools</a></li><li><a href='/downloads'>Downloads</a></li></ul></nav><nav aria-label="Topics"><h2>Topics</h2><ul><li><a href='/hardware/'>Computer hardware</a></li><li><a href='/electronics/'>Electronics and ESP32</a></li><li><a href='/linux/'>Linux and homelab</a></li><li><a href='/engineering/'>Engineering and 3D printing</a></li></ul></nav><nav aria-label="The initiative"><h2>The initiative</h2><ul><li><a href='/about'>About</a></li><li><a href='/updates'>Updates and progress</a></li><li><a href='/sources'>Sources</a></li><li><a href='/brand'>Brand</a></li><li><a href='/privacy'>Privacy and accessibility</a></li></ul></nav>
+</div><div class="wrap footer-base"><p>© 2026 OpenSTEM Initiative. Version 1.0, updated <time datetime="2026-11-27">November 27, 2026</time>.</p>
+<p><a href="#top">Back to top</a></p></div></footer>
+</body>
+</html>

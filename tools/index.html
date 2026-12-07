@@ -11,30 +11,30 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learning tools | OpenSTEM Initiative</title>
-<meta name="description" content="Calculators and flashcards that run entirely in your browser. Use them to check your own working.">
+<meta name="description" content="Calculators, simulators and flashcards that run entirely in your browser. Use them to check your own working.">
 <meta name="theme-color" content="#0B2545">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OpenSTEM Initiative">
 <meta property="og:title" content="Learning tools | OpenSTEM Initiative">
-<meta property="og:description" content="Calculators and flashcards that run entirely in your browser. Use them to check your own working.">
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="assets/css/theme.css">
-<link rel="stylesheet" href="assets/css/base.css">
+<meta property="og:description" content="Calculators, simulators and flashcards that run entirely in your browser. Use them to check your own working.">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" href="../assets/css/base.css">
 <script>document.documentElement.classList.add("js")</script>
-<script src="assets/js/main.js" defer></script>
-<script src="assets/js/tools.js" defer></script>
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/tools.js" defer></script>
 </head>
-<body id="top" class="layout-page" data-root="">
+<body id="top" class="layout-page" data-root="../">
 <a class="skip-link" href="#main">Skip to main content</a>
 <div class="topbar"><div class="wrap"><p>Knowledge without barriers.</p><p>Independent student-led educational project</p></div></div>
 <header class="site-header"><div class="wrap">
-  <a class='brand' href='/'><img src="assets/brand/logo.svg" alt="OpenSTEM Initiative home" width="413" height="96"></a>
+  <a class='brand' href='/'><img src="../assets/brand/logo.svg" alt="OpenSTEM Initiative home" width="413" height="96"></a>
   <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-menu">Menu</button>
   <div class="site-menu" id="site-menu">
-    <form class="header-search" action="search.html" method="get" role="search">
+    <form class="header-search" action="../search.html" method="get" role="search">
       <label class="sr-only" for="header-q">Search this site</label>
       <input type="search" id="header-q" name="q" placeholder="Search the site">
       <button type="submit">Search</button>
@@ -43,9 +43,19 @@
   </div>
 </div></header>
 <main id="main" tabindex="-1">
-<div class="page-head"><div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href='/'>Home</a></li><li aria-current="page">Learning tools</li></ol></nav><h1>Learning tools</h1><p class="lead">Calculators and flashcards that run entirely in your browser. Use them to check your own working.</p></div></div><div class="wrap content"><noscript><div class="callout"><p>The calculators need JavaScript. The formulas appear in each guide so you can calculate by hand.</p></div></noscript>
+<div class="page-head"><div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href='/'>Home</a></li><li aria-current="page">Learning tools</li></ol></nav><h1>Learning tools</h1><p class="lead">Calculators, simulators and flashcards that run entirely in your browser. Use them to check your own working.</p></div></div><div class="wrap content"><noscript><div class="callout"><p>The calculators need JavaScript. The formulas appear in each guide so you can calculate by hand.</p></div></noscript>
+<h2 id="interactive-tools">Interactive tools</h2>
+<p>Each of these runs in your browser. Nothing you type is sent anywhere. The quick calculators further down this page stay where they are, including the four-band resistor decoder and the simple filament estimator, so links from the guides keep working.</p>
+<ul class="cards">
+<li class="card"><p class="card-kicker">Computer hardware</p><h3><a class='card-link' href='/tools/logic-gate-simulator'>Logic gate simulator</a></h3><p>Click the inputs of AND, OR, NOT, NAND, NOR and XOR gates and watch the output and truth table change.</p></li>
+<li class="card"><p class="card-kicker">Electronics</p><h3><a class='card-link' href='/tools/resistor-decoder'>Resistor color-code decoder</a></h3><p>Decode 4-band and 5-band resistor colors into a value, or turn a value into colors.</p></li>
+<li class="card"><p class="card-kicker">Computer hardware</p><h3><a class='card-link' href='/tools/pc-compatibility-checker'>PC build compatibility checker</a></h3><p>A first check of CPU socket, RAM type, case size, clearances and power supply size. It has no product database.</p></li>
+<li class="card"><p class="card-kicker">Engineering</p><h3><a class='card-link' href='/tools/print-cost-estimator'>3D print cost and time estimator</a></h3><p>Estimate filament use, print time, electricity and total cost. Example numbers are labeled so you can replace them.</p></li>
+<li class="card"><p class="card-kicker">Your progress</p><h3><a class='card-link' href='/tools/progress-tracker'>Guide progress tracker</a></h3><p>Tick off the twelve guides as you finish them. Saved only in this browser.</p></li>
+</ul>
+<h2 id="quick-calculators">Quick calculators</h2>
 <ul class="chip-links">
-<li><a href="#ohm">Ohm’s law</a></li><li><a href="#led">LED resistor</a></li><li><a href="#resistor">Resistor colors</a></li><li><a href="#divider">Voltage divider</a></li><li><a href="#base">Number bases</a></li><li><a href="#chmod">File permissions</a></li><li><a href="#filament">Filament</a></li><li><a href="#flashcards">Flashcards</a></li>
+<li><a href="/tools/logic-gate-simulator">Logic gates</a></li><li><a href="/tools/resistor-decoder">Resistor decoder</a></li><li><a href="/tools/pc-compatibility-checker">PC checker</a></li><li><a href="/tools/print-cost-estimator">Print estimator</a></li><li><a href="/tools/progress-tracker">Progress tracker</a></li><li><a href="#ohm">Ohm’s law</a></li><li><a href="#led">LED resistor</a></li><li><a href="#resistor">Resistor colors</a></li><li><a href="#divider">Voltage divider</a></li><li><a href="#base">Number bases</a></li><li><a href="#chmod">File permissions</a></li><li><a href="#filament">Filament</a></li><li><a href="#flashcards">Flashcards</a></li>
 </ul>
 <div class="tool-grid">
 <section class="panel" aria-labelledby="ohm">
@@ -77,7 +87,7 @@
 
 <section class="panel" aria-labelledby="resistor">
 <h2 id="resistor">Resistor color code</h2>
-<p>Four-band resistors, read with the tolerance band on the right.</p>
+<p>Four-band resistors, read with the tolerance band on the right. For five bands, or to turn a value into colors, use the <a href='/tools/resistor-decoder'>resistor color-code decoder</a>.</p>
 <form id="tool-resistor">
 <svg class="resistor" viewBox="0 0 320 80" aria-hidden="true"><path d="M0 40H60M260 40H320" stroke="#7b8794" stroke-width="6"/><rect x="60" y="14" width="200" height="52" rx="20" fill="#e7d3ad" stroke="#8a7449"/><rect data-band="1" x="90" y="14" width="18" height="52" fill="#7a4a1d"/><rect data-band="2" x="126" y="14" width="18" height="52" fill="#111111"/><rect data-band="3" x="162" y="14" width="18" height="52" fill="#c62828"/><rect data-band="4" x="214" y="14" width="18" height="52" fill="#c9a227"/></svg>
 <div class="tool-fields">
@@ -135,7 +145,7 @@
 
 <section class="panel" aria-labelledby="filament">
 <h2 id="filament">Filament estimator</h2>
-<p>Densities are typical values; check your spool’s data sheet.</p>
+<p>Densities are typical values; check your spool’s data sheet. For time, electricity and several parts, use the <a href='/tools/print-cost-estimator'>print cost and time estimator</a>.</p>
 <form id="tool-filament">
 <div class="tool-fields">
 <div class="field"><label for="f-g">Part mass (g)</label><input id="f-g" name="grams" type="number" step="any" min="0" value="25" inputmode="decimal"></div>
@@ -178,7 +188,7 @@
 </div>
 </main>
 <footer class="site-footer"><div class="wrap">
-  <div class="footer-about"><img src="assets/brand/logo-reversed.svg" alt="" width="413" height="96" loading="lazy">
+  <div class="footer-about"><img src="../assets/brand/logo-reversed.svg" alt="" width="413" height="96" loading="lazy">
     <p><strong>Knowledge without barriers.</strong></p><p>OpenSTEM Initiative is an independent, student-led educational project. It is not a registered charity or company, and it is not affiliated with or endorsed by any organization it links to.</p></div>
   <nav aria-label="Learn"><h2>Learn</h2><ul><li><a href='/library'>Resource library</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Learning tools</a></li><li><a href='/downloads'>Downloads</a></li></ul></nav><nav aria-label="Topics"><h2>Topics</h2><ul><li><a href='/hardware/'>Computer hardware</a></li><li><a href='/electronics/'>Electronics and ESP32</a></li><li><a href='/linux/'>Linux and homelab</a></li><li><a href='/engineering/'>Engineering and 3D printing</a></li></ul></nav><nav aria-label="The initiative"><h2>The initiative</h2><ul><li><a href='/about'>About</a></li><li><a href='/updates'>Updates and progress</a></li><li><a href='/sources'>Sources</a></li><li><a href='/brand'>Brand</a></li><li><a href='/privacy'>Privacy and accessibility</a></li></ul></nav>
 </div><div class="wrap footer-base"><p>© 2026 OpenSTEM Initiative. Version 1.0, updated <time datetime="2026-11-27">November 27, 2026</time>.</p>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=421521de-0700-442a-8e84-ffbfe9a6e072
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta property="og:image" content="https://openstem-initiative.netlify.app/.netlify/og-image/9d67430e529f47f389d4de8f8e25aedf.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logic gate simulator | OpenSTEM Initiative</title>
+<meta name="description" content="Click the inputs of AND, OR, NOT, NAND, NOR and XOR gates and watch the output and truth table change.">
+<meta name="theme-color" content="#0B2545">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenSTEM Initiative">
+<meta property="og:title" content="Logic gate simulator | OpenSTEM Initiative">
+<meta property="og:description" content="Click the inputs of AND, OR, NOT, NAND, NOR and XOR gates and watch the output and truth table change.">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/logic-gate-simulator.js" defer></script>
+</head>
+<body id="top" class="layout-page tool-page" data-root="../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="topbar"><div class="wrap"><p>Knowledge without barriers.</p><p>Independent student-led educational project</p></div></div>
+<header class="site-header"><div class="wrap">
+  <a class='brand' href='/'><img src="../assets/brand/logo.svg" alt="OpenSTEM Initiative home" width="413" height="96"></a>
+  <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <div class="site-menu" id="site-menu">
+    <form class="header-search" action="../search.html" method="get" role="search">
+      <label class="sr-only" for="header-q">Search this site</label>
+      <input type="search" id="header-q" name="q" placeholder="Search the site">
+      <button type="submit">Search</button>
+    </form>
+    <nav aria-label="Main"><ul><li><a href='/library'>Library</a></li><li><a href='/hardware/'>Hardware</a></li><li><a href='/electronics/'>Electronics</a></li><li><a href='/linux/'>Linux</a></li><li><a href='/engineering/'>Engineering</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a aria-current='page' href='/tools'>Tools</a></li><li><a href='/downloads'>Downloads</a></li><li><a href='/about'>About</a></li></ul></nav>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="page-head"><div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href='/'>Home</a></li><li><a href='/tools'>Learning tools</a></li><li aria-current="page">Logic gate simulator</li></ol></nav><h1>Logic gate simulator</h1><p class="lead">Pick a gate, click its inputs to switch them between 0 and 1, and see the output and the full truth table. Everything runs in your browser.</p></div></div>
+<div class="wrap content">
+<noscript><div class="callout"><p>This tool needs JavaScript. Nothing is sent anywhere: the calculation happens in your browser, and the guides still explain the ideas in words.</p></div></noscript>
+<div class="tool-grid">
+<section class="panel" aria-labelledby="sim-h">
+<h2 id="sim-h">Gate simulator</h2>
+<p id="gate-pick-help">Choose a gate:</p>
+<ul id="gate-tabs" aria-labelledby="gate-pick-help"></ul>
+<h3 id="gate-title">AND gate</h3>
+<p id="gate-rule"></p>
+<figure class="gate-figure">
+<svg id="gate-svg" viewBox="0 0 240 100" role="img" aria-label="Logic gate diagram"></svg>
+</figure>
+<div class="toggle-row">
+<button type="button" id="btn-a" aria-pressed="false">A = 0</button>
+<button type="button" id="btn-b" aria-pressed="false">B = 0</button>
+</div>
+<p class="hint">Click an input button to flip it between 0 (LOW, off) and 1 (HIGH, on).</p>
+<output class="result big" id="gate-out" aria-live="polite"></output>
+<p class="sr-only" id="gate-live" role="status"></p>
+</section>
+
+<section class="panel" aria-labelledby="tt-h">
+<h2 id="tt-h">Truth table</h2>
+<p>The highlighted row matches the inputs you have set.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col" class="num">A</th><th scope="col" class="num" id="tt-b">B</th><th scope="col" class="num">Output</th></tr></thead>
+<tbody id="tt-body"></tbody>
+</table>
+</div>
+<h3>All gates with your inputs</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Gate</th><th scope="col" class="num">Output</th></tr></thead>
+<tbody id="all-body"></tbody>
+</table>
+</div>
+<p class="hint" id="all-note"></p>
+</section>
+</div>
+
+<section class="panel" aria-labelledby="ha-h">
+<h2 id="ha-h">Try it: a half adder</h2>
+<p>Two gates working together can add two single-bit numbers. An XOR gate gives the <strong>sum</strong> and an AND gate gives the <strong>carry</strong>.</p>
+<div class="toggle-row">
+<button type="button" id="ha-a" aria-pressed="false">A = 0</button>
+<button type="button" id="ha-b" aria-pressed="false">B = 0</button>
+</div>
+<output class="result" id="ha-out" aria-live="polite"></output>
+<p class="hint" id="ha-sub" style="margin-top:.5rem"></p>
+</section>
+
+<div class="callout">
+<span class="label">How to read it</span>
+<p>In digital electronics 1 means a HIGH voltage and 0 means LOW. This is a simplified model: real chips also have timing, power supply and noise limits that this tool does not show.</p>
+</div>
+
+<nav class="pager" aria-label="More tools"><a class='prev' href='/tools'><span>Learning tools</span>All calculators and tools</a><a class='next' href='/tools/resistor-decoder'><span>Next tool</span>Resistor color-code decoder</a></nav>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-about"><img src="../assets/brand/logo-reversed.svg" alt="" width="413" height="96" loading="lazy">
+    <p><strong>Knowledge without barriers.</strong></p><p>OpenSTEM Initiative is an independent, student-led educational project. It is not a registered charity or company, and it is not affiliated with or endorsed by any organization it links to.</p></div>
+  <nav aria-label="Learn"><h2>Learn</h2><ul><li><a href='/library'>Resource library</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Learning tools</a></li><li><a href='/downloads'>Downloads</a></li></ul></nav><nav aria-label="Topics"><h2>Topics</h2><ul><li><a href='/hardware/'>Computer hardware</a></li><li><a href='/electronics/'>Electronics and ESP32</a></li><li><a href='/linux/'>Linux and homelab</a></li><li><a href='/engineering/'>Engineering and 3D printing</a></li></ul></nav><nav aria-label="The initiative"><h2>The initiative</h2><ul><li><a href='/about'>About</a></li><li><a href='/updates'>Updates and progress</a></li><li><a href='/sources'>Sources</a></li><li><a href='/brand'>Brand</a></li><li><a href='/privacy'>Privacy and accessibility</a></li></ul></nav>
+</div><div class="wrap footer-base"><p>© 2026 OpenSTEM Initiative. Version 1.0, updated <time datetime="2026-11-27">November 27, 2026</time>.</p>
+<p><a href="#top">Back to top</a></p></div></footer>
+</body>
+</html>
