@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=421521de-0700-442a-8e84-ffbfe9a6e072
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta property="og:image" content="https://openstem-initiative.netlify.app/.netlify/og-image/9d67430e529f47f389d4de8f8e25aedf.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three ESP32 starter projects | OpenSTEM Initiative</title>
+<meta name="description" content="Read a button, fade an LED with a knob and host a small web page on your own network.">
+<meta name="theme-color" content="#0B2545">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenSTEM Initiative">
+<meta property="og:title" content="Three ESP32 starter projects | OpenSTEM Initiative">
+<meta property="og:description" content="Read a button, fade an LED with a knob and host a small web page on your own network.">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body id="top" class="layout-guide" data-root="../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="topbar"><div class="wrap"><p>Knowledge without barriers.</p><p>Independent student-led educational project</p></div></div>
+<header class="site-header"><div class="wrap">
+  <a class='brand' href='/'><img src="../assets/brand/logo.svg" alt="OpenSTEM Initiative home" width="413" height="96"></a>
+  <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <div class="site-menu" id="site-menu">
+    <form class="header-search" action="../search.html" method="get" role="search">
+      <label class="sr-only" for="header-q">Search this site</label>
+      <input type="search" id="header-q" name="q" placeholder="Search the site">
+      <button type="submit">Search</button>
+    </form>
+    <nav aria-label="Main"><ul><li><a href='/library'>Library</a></li><li><a href='/hardware/'>Hardware</a></li><li><a aria-current='true' href='/electronics/'>Electronics</a></li><li><a href='/linux/'>Linux</a></li><li><a href='/engineering/'>Engineering</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Tools</a></li><li><a href='/downloads'>Downloads</a></li><li><a href='/about'>About</a></li></ul></nav>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="page-head"><div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href='/'>Home</a></li><li><a href='/electronics/'>Electronics and ESP32</a></li><li aria-current="page">Three ESP32 starter projects</li></ol></nav><h1>Three ESP32 starter projects</h1><p class="lead">Read a button, fade an LED with a knob and host a small web page on your own network.</p><p class="page-meta"><span>Intermediate</span><span>3 min read</span><span>Last reviewed <time datetime="2026-11-27">November 27, 2026</time></span></p></div></div><div class="wrap with-toc"><aside class="toc"><details open><summary>On this page</summary><nav aria-label="On this page"><ol><li><a href="#project-1-a-button-input">Project 1: A button input</a></li><li><a href="#project-2-a-knob-that-dims-a-light">Project 2: A knob that dims a light</a></li><li><a href="#project-3-a-tiny-web-server">Project 3: A tiny web server</a></li><li><a href="#keep-learning">Keep learning</a></li><li><a href="#sources-title">Sources and further reading</a></li></ol></nav></details></aside><article class="prose"><p>Each project adds one new idea. Disconnect USB power while changing wires. Complete <a href='/electronics/esp32-getting-started'>the setup guide</a> first.</p>
+
+<h2 id="project-1-a-button-input">Project 1: A button input</h2>
+<p><strong>Wiring:</strong> a push button between GPIO 4 and ground. An LED with a 330 Ω resistor from GPIO 18 to ground.</p>
+<pre><code>const int BUTTON_PIN = 4;
+const int LED_PIN = 18;
+
+void setup() {
+  pinMode(BUTTON_PIN, INPUT_PULLUP);  // reads HIGH until pressed
+  pinMode(LED_PIN, OUTPUT);
+}
+
+void loop() {
+  bool pressed = digitalRead(BUTTON_PIN) == LOW;
+  digitalWrite(LED_PIN, pressed ? HIGH : LOW);
+  delay(10);
+}</code></pre>
+<p>The internal pull-up holds the input at a known level.<sup class="cite">[<a href="#src-esp32-gpio" aria-label="Source 1">1</a>]</sup> Pressing the button connects it to ground. <strong>Challenge:</strong> make each press toggle the LED. You will need to detect the change from released to pressed and ignore contact bounce.</p>
+
+<h2 id="project-2-a-knob-that-dims-a-light">Project 2: A knob that dims a light</h2>
+<p><strong>Wiring:</strong> connect the outer legs of a 10 kΩ potentiometer to 3.3 V and ground (not 5 V), and the middle leg to GPIO 34. Keep the LED on GPIO 18.</p>
+<pre><code>const int KNOB_PIN = 34;   // ADC1, input only
+const int LED_PIN = 18;
+
+void setup() {
+  Serial.begin(115200);
+  ledcAttach(LED_PIN, 5000, 8);        // 5 kHz, 8-bit resolution
+}
+
+void loop() {
+  int raw = analogRead(KNOB_PIN);      // 0 to 4095 by default
+  int duty = map(raw, 0, 4095, 0, 255);
+  ledcWrite(LED_PIN, duty);
+  Serial.println(raw);
+  delay(50);
+}</code></pre>
+<p>This uses pulse-width modulation (PWM): the pin switches rapidly, and the share of time it is on sets the brightness.<sup class="cite">[<a href="#src-esp32-ledc" aria-label="Source 2">2</a>]</sup> ESP32 analog readings are not perfectly linear, so calibrate before using them as measurements.<sup class="cite">[<a href="#src-esp32-adc" aria-label="Source 3">3</a>]</sup></p>
+
+<h2 id="project-3-a-tiny-web-server">Project 3: A tiny web server</h2>
+<div class="callout safety"><span class="label">Keep it on your own network</span><p>This example has no password or encryption. Use it only on a network you are allowed to use, never expose it to the internet, and do not upload your Wi-Fi password to public code sites.</p></div>
+<pre><code>#include &lt;WiFi.h&gt;
+#include &lt;WebServer.h&gt;
+
+const char* WIFI_NAME = "your-network-name";
+const char* WIFI_PASSWORD = "your-network-password";
+const int LED_PIN = 18;
+
+WebServer server(80);
+bool ledOn = false;
+
+void showPage() {
+  String page = "&lt;!doctype html&gt;&lt;meta name=viewport content='width=device-width'&gt;";
+  page += "&lt;h1&gt;ESP32 light&lt;/h1&gt;&lt;p&gt;The LED is ";
+  page += ledOn ? "on" : "off";
+  page += ".&lt;/p&gt;&lt;form method=post action=/toggle&gt;&lt;button&gt;Toggle&lt;/button&gt;&lt;/form&gt;";
+  server.send(200, "text/html", page);
+}
+
+void toggle() {
+  ledOn = !ledOn;
+  digitalWrite(LED_PIN, ledOn);
+  server.sendHeader("Location", "/");
+  server.send(303);
+}
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(LED_PIN, OUTPUT);
+
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(WIFI_NAME, WIFI_PASSWORD);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+  Serial.println();
+  Serial.print("Open http://");
+  Serial.println(WiFi.localIP());
+
+  server.on("/", HTTP_GET, showPage);
+  server.on("/toggle", HTTP_POST, toggle);
+  server.begin();
+}
+
+void loop() {
+  server.handleClient();
+}</code></pre>
+<p>The board joins your Wi-Fi network and prints its address.<sup class="cite">[<a href="#src-esp32-wifi" aria-label="Source 4">4</a>]</sup> Open that address from another device on the same network. The original ESP32 uses 2.4 GHz Wi-Fi, so it cannot join a 5 GHz-only network.<sup class="cite">[<a href="#src-esp32-datasheet" aria-label="Source 5">5</a>]</sup> Some school or public networks also block devices from reaching each other.</p>
+
+<h2 id="keep-learning">Keep learning</h2>
+<ul>
+  <li>Add a sensor and show its reading on the web page.</li>
+  <li>Replace <code>delay</code> with timing based on <code>millis()</code> so the board can do two things at once.</li>
+  <li>Keep a project notebook with a wiring sketch, code version and test results.</li>
+</ul>
+<p>Download all three sketches from the <a href='/downloads#esp32-blink'>downloads page</a>.</p>
+<section class="sources" aria-labelledby="sources-title"><h2 id="sources-title">Sources and further reading</h2><ol><li id="src-esp32-gpio"><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html" rel="noopener">ESP-IDF Programming Guide: GPIO<span class="ext" aria-hidden="true"> ↗</span></a>. Espressif Systems.</li><li id="src-esp32-ledc"><a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/api/ledc.html" rel="noopener">Arduino-ESP32: LED control (LEDC) API<span class="ext" aria-hidden="true"> ↗</span></a>. Espressif Systems.</li><li id="src-esp32-adc"><a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/api/adc.html" rel="noopener">Arduino-ESP32: analog-to-digital converter API<span class="ext" aria-hidden="true"> ↗</span></a>. Espressif Systems.</li><li id="src-esp32-wifi"><a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/api/wifi.html" rel="noopener">Arduino-ESP32: Wi-Fi API<span class="ext" aria-hidden="true"> ↗</span></a>. Espressif Systems.</li><li id="src-esp32-datasheet"><a href="https://documentation.espressif.com/esp32_datasheet_en.pdf" rel="noopener">ESP32 series datasheet<span class="ext" aria-hidden="true"> ↗</span></a>. Espressif Systems.</li></ol><p class="note">Links last checked <time datetime="2026-11-27">November 27, 2026</time>.</p></section><nav class="pager" aria-label="More guides"><a class='prev' href='/electronics/esp32-getting-started'><span>Previous guide</span>Get started with the ESP32</a><a class='next' href='/linux/command-line'><span>Next guide</span>The Linux command line</a></nav></article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-about"><img src="../assets/brand/logo-reversed.svg" alt="" width="413" height="96" loading="lazy">
+    <p><strong>Knowledge without barriers.</strong></p><p>OpenSTEM Initiative is an independent, student-led educational project. It is not a registered charity or company, and it is not affiliated with or endorsed by any organization it links to.</p></div>
+  <nav aria-label="Learn"><h2>Learn</h2><ul><li><a href='/library'>Resource library</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Learning tools</a></li><li><a href='/downloads'>Downloads</a></li></ul></nav><nav aria-label="Topics"><h2>Topics</h2><ul><li><a href='/hardware/'>Computer hardware</a></li><li><a href='/electronics/'>Electronics and ESP32</a></li><li><a href='/linux/'>Linux and homelab</a></li><li><a href='/engineering/'>Engineering and 3D printing</a></li></ul></nav><nav aria-label="The initiative"><h2>The initiative</h2><ul><li><a href='/about'>About</a></li><li><a href='/updates'>Updates and progress</a></li><li><a href='/sources'>Sources</a></li><li><a href='/brand'>Brand</a></li><li><a href='/privacy'>Privacy and accessibility</a></li></ul></nav>
+</div><div class="wrap footer-base"><p>© 2026 OpenSTEM Initiative. Version 1.0, updated <time datetime="2026-11-27">November 27, 2026</time>.</p>
+<p><a href="#top">Back to top</a></p></div></footer>
+</body>
+</html>

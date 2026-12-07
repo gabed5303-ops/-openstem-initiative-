@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=421521de-0700-442a-8e84-ffbfe9a6e072
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta property="og:image" content="https://openstem-initiative.netlify.app/.netlify/og-image/9d67430e529f47f389d4de8f8e25aedf.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a computer works | OpenSTEM Initiative</title>
+<meta name="description" content="A tour of the processor, memory, storage, motherboard and power supply, and how they cooperate.">
+<meta name="theme-color" content="#0B2545">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenSTEM Initiative">
+<meta property="og:title" content="How a computer works | OpenSTEM Initiative">
+<meta property="og:description" content="A tour of the processor, memory, storage, motherboard and power supply, and how they cooperate.">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body id="top" class="layout-guide" data-root="../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="topbar"><div class="wrap"><p>Knowledge without barriers.</p><p>Independent student-led educational project</p></div></div>
+<header class="site-header"><div class="wrap">
+  <a class='brand' href='/'><img src="../assets/brand/logo.svg" alt="OpenSTEM Initiative home" width="413" height="96"></a>
+  <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <div class="site-menu" id="site-menu">
+    <form class="header-search" action="../search.html" method="get" role="search">
+      <label class="sr-only" for="header-q">Search this site</label>
+      <input type="search" id="header-q" name="q" placeholder="Search the site">
+      <button type="submit">Search</button>
+    </form>
+    <nav aria-label="Main"><ul><li><a href='/library'>Library</a></li><li><a aria-current='true' href='/hardware/'>Hardware</a></li><li><a href='/electronics/'>Electronics</a></li><li><a href='/linux/'>Linux</a></li><li><a href='/engineering/'>Engineering</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Tools</a></li><li><a href='/downloads'>Downloads</a></li><li><a href='/about'>About</a></li></ul></nav>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="page-head"><div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href='/'>Home</a></li><li><a href='/hardware/'>Computer Hardware</a></li><li aria-current="page">How a computer works</li></ol></nav><h1>How a computer works</h1><p class="lead">A tour of the processor, memory, storage, motherboard and power supply, and how they cooperate.</p><p class="page-meta"><span>Beginner</span><span>3 min read</span><span>Last reviewed <time datetime="2026-11-27">November 27, 2026</time></span></p></div></div><div class="wrap with-toc"><aside class="toc"><details open><summary>On this page</summary><nav aria-label="On this page"><ol><li><a href="#the-big-picture">The big picture</a></li><li><a href="#the-main-parts">The main parts</a></li><li><a href="#memory-and-storage-are-different">Memory and storage are different</a></li><li><a href="#reading-a-specification">Reading a specification</a></li><li><a href="#what-happens-when-you-press-power">What happens when you press power</a></li><li><a href="#try-it-yourself">Try it yourself</a></li><li><a href="#sources-title">Sources and further reading</a></li></ol></nav></details></aside><article class="prose"><p>Every computer, from a phone to a server, does four things: it takes in data, processes it, stores it and produces output. The parts differ in size and shape, but the roles stay the same.</p>
+
+<h2 id="the-big-picture">The big picture</h2>
+<p>A running program lives in memory. The processor repeatedly <strong>fetches</strong> the next instruction, <strong>decodes</strong> what it means and <strong>executes</strong> it, billions of times per second on modern machines. Courses such as MIT’s Computation Structures show how that cycle is built from simple logic gates.<sup class="cite">[<a href="#src-mit-6004" aria-label="Source 1">1</a>]</sup></p>
+
+<h2 id="the-main-parts">The main parts</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<caption>What each component does</caption>
+<thead><tr><th scope="col">Part</th><th scope="col">Job</th><th scope="col">What to check when choosing or upgrading</th></tr></thead>
+<tbody>
+<tr><th scope="row">Processor (CPU)</th><td>Runs program instructions.</td><td>Socket type, generation supported by the motherboard, cooling needs.</td></tr>
+<tr><th scope="row">Memory (RAM)</th><td>Fast, temporary working space. Contents are lost at power-off.</td><td>Type (for example DDR4 or DDR5), form factor (DIMM or SO-DIMM), supported capacity.</td></tr>
+<tr><th scope="row">Storage (SSD or HDD)</th><td>Keeps files and the operating system without power.</td><td>Interface (SATA or NVMe), physical size, capacity.</td></tr>
+<tr><th scope="row">Motherboard</th><td>Connects everything and provides ports.</td><td>Socket, chipset, slots, size standard such as ATX or Mini-ITX.</td></tr>
+<tr><th scope="row">Graphics (GPU)</th><td>Draws images and speeds up parallel calculations.</td><td>Built into the processor or a separate card; power connectors and case space.</td></tr>
+<tr><th scope="row">Power supply (PSU)</th><td>Converts mains electricity into low DC voltages.</td><td>Enough rated power, the right connectors, a reputable safety certification.</td></tr>
+<tr><th scope="row">Cooling</th><td>Moves heat away so parts stay within limits.</td><td>Cooler compatible with the socket; airflow through the case.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="memory-and-storage-are-different">Memory and storage are different</h2>
+<p>Think of storage as a bookshelf and memory as your desk. A bigger shelf holds more books, but a bigger desk lets you work with more of them at once. When memory fills up, the operating system moves some data to storage, which is far slower. That is why a computer with too little RAM feels sluggish with many programs open.</p>
+<ul>
+  <li><strong>HDD (hard disk drive):</strong> spinning platters and a moving head. Inexpensive per gigabyte, but slower and sensitive to knocks.</li>
+  <li><strong>SATA SSD:</strong> flash memory with no moving parts. A very noticeable upgrade over a hard disk.</li>
+  <li><strong>NVMe SSD:</strong> flash memory connected over PCI Express, usually in an M.2 slot, with higher throughput. Note that some M.2 slots accept only SATA drives, so check the manual.</li>
+</ul>
+
+<h2 id="reading-a-specification">Reading a specification</h2>
+<ul>
+  <li><strong>Clock speed (GHz)</strong> tells you cycles per second. It only compares fairly between processors of a similar design.</li>
+  <li><strong>Cores</strong> are independent processing units. More cores help when software can split work between them.</li>
+  <li><strong>Cache</strong> is a small amount of very fast memory inside the processor.</li>
+  <li><strong>Capacity units:</strong> storage makers count 1 GB as 1,000,000,000 bytes. Some operating systems count in groups of 1,024, so a drive can appear smaller than its label.</li>
+</ul>
+
+<h2 id="what-happens-when-you-press-power">What happens when you press power</h2>
+<ol class="steps">
+  <li>The power supply starts and signals that its voltages are stable.</li>
+  <li>The firmware (usually UEFI) on the motherboard runs basic checks and initializes hardware.</li>
+  <li>The firmware finds a boot device and starts a boot loader.</li>
+  <li>The boot loader loads the operating system, which loads drivers and services.</li>
+  <li>You see a sign-in screen or desktop.</li>
+</ol>
+<p>Knowing this order is the key to troubleshooting: find the last step that worked.</p>
+
+<h2 id="try-it-yourself">Try it yourself</h2>
+<ul>
+  <li><strong>Windows:</strong> open Task Manager, then the Performance tab.</li>
+  <li><strong>macOS:</strong> choose About This Mac from the Apple menu.</li>
+  <li><strong>Linux:</strong> run <code>lscpu</code>, <code>free -h</code> and <code>lsblk</code>.</li>
+</ul>
+<p>Write down your processor, memory and storage, then explain to someone what each one does. To go further, build a simulated computer from logic gates with From Nand to Tetris.<sup class="cite">[<a href="#src-nand2tetris" aria-label="Source 2">2</a>]</sup></p>
+<section class="sources" aria-labelledby="sources-title"><h2 id="sources-title">Sources and further reading</h2><ol><li id="src-mit-6004"><a href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/" rel="noopener">6.004 Computation Structures (2017)<span class="ext" aria-hidden="true"> ↗</span></a>. MIT OpenCourseWare.</li><li id="src-nand2tetris"><a href="https://www.nand2tetris.org/" rel="noopener">From Nand to Tetris<span class="ext" aria-hidden="true"> ↗</span></a>. Nand2Tetris project.</li></ol><p class="note">Links last checked <time datetime="2026-11-27">November 27, 2026</time>.</p></section><nav class="pager" aria-label="More guides"><a class='next' href='/hardware/build-a-pc'><span>Next guide</span>Build a PC, step by step</a></nav></article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-about"><img src="../assets/brand/logo-reversed.svg" alt="" width="413" height="96" loading="lazy">
+    <p><strong>Knowledge without barriers.</strong></p><p>OpenSTEM Initiative is an independent, student-led educational project. It is not a registered charity or company, and it is not affiliated with or endorsed by any organization it links to.</p></div>
+  <nav aria-label="Learn"><h2>Learn</h2><ul><li><a href='/library'>Resource library</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Learning tools</a></li><li><a href='/downloads'>Downloads</a></li></ul></nav><nav aria-label="Topics"><h2>Topics</h2><ul><li><a href='/hardware/'>Computer hardware</a></li><li><a href='/electronics/'>Electronics and ESP32</a></li><li><a href='/linux/'>Linux and homelab</a></li><li><a href='/engineering/'>Engineering and 3D printing</a></li></ul></nav><nav aria-label="The initiative"><h2>The initiative</h2><ul><li><a href='/about'>About</a></li><li><a href='/updates'>Updates and progress</a></li><li><a href='/sources'>Sources</a></li><li><a href='/brand'>Brand</a></li><li><a href='/privacy'>Privacy and accessibility</a></li></ul></nav>
+</div><div class="wrap footer-base"><p>© 2026 OpenSTEM Initiative. Version 1.0, updated <time datetime="2026-11-27">November 27, 2026</time>.</p>
+<p><a href="#top">Back to top</a></p></div></footer>
+</body>
+</html>

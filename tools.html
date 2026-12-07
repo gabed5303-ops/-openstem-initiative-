@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=421521de-0700-442a-8e84-ffbfe9a6e072
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta property="og:image" content="https://openstem-initiative.netlify.app/.netlify/og-image/9d67430e529f47f389d4de8f8e25aedf.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning tools | OpenSTEM Initiative</title>
+<meta name="description" content="Calculators and flashcards that run entirely in your browser. Use them to check your own working.">
+<meta name="theme-color" content="#0B2545">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenSTEM Initiative">
+<meta property="og:title" content="Learning tools | OpenSTEM Initiative">
+<meta property="og:description" content="Calculators and flashcards that run entirely in your browser. Use them to check your own working.">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/tools.js" defer></script>
+</head>
+<body id="top" class="layout-page" data-root="">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="topbar"><div class="wrap"><p>Knowledge without barriers.</p><p>Independent student-led educational project</p></div></div>
+<header class="site-header"><div class="wrap">
+  <a class='brand' href='/'><img src="assets/brand/logo.svg" alt="OpenSTEM Initiative home" width="413" height="96"></a>
+  <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <div class="site-menu" id="site-menu">
+    <form class="header-search" action="search.html" method="get" role="search">
+      <label class="sr-only" for="header-q">Search this site</label>
+      <input type="search" id="header-q" name="q" placeholder="Search the site">
+      <button type="submit">Search</button>
+    </form>
+    <nav aria-label="Main"><ul><li><a href='/library'>Library</a></li><li><a href='/hardware/'>Hardware</a></li><li><a href='/electronics/'>Electronics</a></li><li><a href='/linux/'>Linux</a></li><li><a href='/engineering/'>Engineering</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Tools</a></li><li><a href='/downloads'>Downloads</a></li><li><a href='/about'>About</a></li></ul></nav>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="page-head"><div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href='/'>Home</a></li><li aria-current="page">Learning tools</li></ol></nav><h1>Learning tools</h1><p class="lead">Calculators and flashcards that run entirely in your browser. Use them to check your own working.</p></div></div><div class="wrap content"><noscript><div class="callout"><p>The calculators need JavaScript. The formulas appear in each guide so you can calculate by hand.</p></div></noscript>
+<ul class="chip-links">
+<li><a href="#ohm">Ohm’s law</a></li><li><a href="#led">LED resistor</a></li><li><a href="#resistor">Resistor colors</a></li><li><a href="#divider">Voltage divider</a></li><li><a href="#base">Number bases</a></li><li><a href="#chmod">File permissions</a></li><li><a href="#filament">Filament</a></li><li><a href="#flashcards">Flashcards</a></li>
+</ul>
+<div class="tool-grid">
+<section class="panel" aria-labelledby="ohm">
+<h2 id="ohm">Ohm’s law</h2>
+<p>Enter any two values. Formula: V = I × R, and P = V × I.</p>
+<form id="tool-ohm">
+<div class="tool-fields">
+<div class="field"><label for="o-v">Volts (V)</label><input id="o-v" name="volts" type="number" step="any" inputmode="decimal"></div>
+<div class="field"><label for="o-i">Amps (A)</label><input id="o-i" name="amps" type="number" step="any" min="0" inputmode="decimal"></div>
+<div class="field"><label for="o-r">Ohms (Ω)</label><input id="o-r" name="ohms" type="number" step="any" min="0" inputmode="decimal"></div>
+</div>
+<output class="result" aria-live="polite"></output>
+<p><button type="reset" class="button secondary">Clear</button></p>
+</form>
+</section>
+
+<section class="panel" aria-labelledby="led">
+<h2 id="led">LED resistor</h2>
+<p>R = (supply − forward voltage) ÷ current.</p>
+<form id="tool-led">
+<div class="tool-fields">
+<div class="field"><label for="l-s">Supply (V)</label><input id="l-s" name="supply" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+<div class="field"><label for="l-f">LED forward (V)</label><input id="l-f" name="forward" type="number" step="any" min="0" value="2" inputmode="decimal"></div>
+<div class="field"><label for="l-c">Current (mA)</label><input id="l-c" name="current" type="number" step="any" min="0" value="10" inputmode="decimal"></div>
+</div>
+<output class="result" aria-live="polite"></output>
+</form>
+</section>
+
+<section class="panel" aria-labelledby="resistor">
+<h2 id="resistor">Resistor color code</h2>
+<p>Four-band resistors, read with the tolerance band on the right.</p>
+<form id="tool-resistor">
+<svg class="resistor" viewBox="0 0 320 80" aria-hidden="true"><path d="M0 40H60M260 40H320" stroke="#7b8794" stroke-width="6"/><rect x="60" y="14" width="200" height="52" rx="20" fill="#e7d3ad" stroke="#8a7449"/><rect data-band="1" x="90" y="14" width="18" height="52" fill="#7a4a1d"/><rect data-band="2" x="126" y="14" width="18" height="52" fill="#111111"/><rect data-band="3" x="162" y="14" width="18" height="52" fill="#c62828"/><rect data-band="4" x="214" y="14" width="18" height="52" fill="#c9a227"/></svg>
+<div class="tool-fields">
+<div class="field"><label for="r-1">Band 1</label><select id="r-1" name="band1"><option>brown</option></select></div>
+<div class="field"><label for="r-2">Band 2</label><select id="r-2" name="band2"><option>black</option></select></div>
+<div class="field"><label for="r-3">Multiplier</label><select id="r-3" name="band3"><option>red</option></select></div>
+<div class="field"><label for="r-4">Tolerance</label><select id="r-4" name="band4"><option>gold</option></select></div>
+</div>
+<output class="result" aria-live="polite"></output>
+</form>
+</section>
+
+<section class="panel" aria-labelledby="divider">
+<h2 id="divider">Voltage divider</h2>
+<p>V<sub>out</sub> = V<sub>in</sub> × R2 ÷ (R1 + R2), with R2 connected to ground.</p>
+<form id="tool-divider">
+<div class="tool-fields">
+<div class="field"><label for="d-v">V in (V)</label><input id="d-v" name="vin" type="number" step="any" min="0" value="5" inputmode="decimal"></div>
+<div class="field"><label for="d-1">R1 (Ω)</label><input id="d-1" name="r1" type="number" step="any" min="0" value="10000" inputmode="decimal"></div>
+<div class="field"><label for="d-2">R2 (Ω)</label><input id="d-2" name="r2" type="number" step="any" min="0" value="18000" inputmode="decimal"></div>
+</div>
+<output class="result" aria-live="polite"></output>
+</form>
+</section>
+
+<section class="panel" aria-labelledby="base">
+<h2 id="base">Number base converter</h2>
+<p>Type a whole number in any box.</p>
+<form id="tool-base">
+<div class="tool-fields">
+<div class="field"><label for="b-d">Decimal</label><input id="b-d" name="decimal" data-base="10" type="text" inputmode="numeric" autocomplete="off"></div>
+<div class="field"><label for="b-b">Binary</label><input id="b-b" name="binary" data-base="2" type="text" inputmode="numeric" autocomplete="off"></div>
+<div class="field"><label for="b-h">Hexadecimal</label><input id="b-h" name="hex" data-base="16" type="text" autocomplete="off"></div>
+</div>
+<output class="result" aria-live="polite">Type in any box.</output>
+<p><button type="reset" class="button secondary">Clear</button></p>
+</form>
+</section>
+
+<section class="panel" aria-labelledby="chmod">
+<h2 id="chmod">Linux file permissions</h2>
+<p>Tick permissions to see the number and symbols.</p>
+<form id="tool-chmod">
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="permission-grid">
+<thead><tr><th scope="col">Who</th><th scope="col">Read (4)</th><th scope="col">Write (2)</th><th scope="col">Execute (1)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Owner</th><td><input type="checkbox" aria-label="Owner read" checked></td><td><input type="checkbox" aria-label="Owner write" checked></td><td><input type="checkbox" aria-label="Owner execute" checked></td></tr>
+<tr><th scope="row">Group</th><td><input type="checkbox" aria-label="Group read" checked></td><td><input type="checkbox" aria-label="Group write"></td><td><input type="checkbox" aria-label="Group execute" checked></td></tr>
+<tr><th scope="row">Others</th><td><input type="checkbox" aria-label="Others read" checked></td><td><input type="checkbox" aria-label="Others write"></td><td><input type="checkbox" aria-label="Others execute"></td></tr>
+</tbody>
+</table></div>
+<output class="result" aria-live="polite"></output>
+</form>
+</section>
+
+<section class="panel" aria-labelledby="filament">
+<h2 id="filament">Filament estimator</h2>
+<p>Densities are typical values; check your spool’s data sheet.</p>
+<form id="tool-filament">
+<div class="tool-fields">
+<div class="field"><label for="f-g">Part mass (g)</label><input id="f-g" name="grams" type="number" step="any" min="0" value="25" inputmode="decimal"></div>
+<div class="field"><label for="f-m">Material</label><select id="f-m" name="material"><option value="PLA|1.24">PLA (1.24 g/cm³)</option><option value="PETG|1.27">PETG (1.27 g/cm³)</option><option value="ABS|1.04">ABS (1.04 g/cm³)</option><option value="TPU|1.21">TPU (1.21 g/cm³)</option></select></div>
+<div class="field"><label for="f-d">Diameter</label><select id="f-d" name="diameter"><option value="1.75">1.75 mm</option><option value="2.85">2.85 mm</option></select></div>
+<div class="field"><label for="f-p">Price per kg</label><input id="f-p" name="price" type="number" step="any" min="0" value="20" inputmode="decimal"></div>
+</div>
+<output class="result" aria-live="polite"></output>
+</form>
+</section>
+</div>
+
+<h2 id="flashcards">Flashcards</h2>
+<div class="tool-grid">
+<section class="panel" aria-labelledby="deck-hw">
+<h3 id="deck-hw">Hardware terms</h3>
+<dl data-flashcards>
+<dt>CPU</dt><dd>The processor: it runs program instructions.</dd>
+<dt>RAM</dt><dd>Fast working memory that is cleared when power is removed.</dd>
+<dt>SSD</dt><dd>Storage using flash memory, with no moving parts.</dd>
+<dt>NVMe</dt><dd>A protocol for fast storage connected over PCI Express.</dd>
+<dt>UEFI</dt><dd>Firmware that starts the computer and hands over to a boot loader.</dd>
+<dt>PSU</dt><dd>Power supply unit: converts mains power to low DC voltages.</dd>
+<dt>GPU</dt><dd>Graphics processor, suited to images and parallel calculation.</dd>
+</dl>
+</section>
+<section class="panel" aria-labelledby="deck-net">
+<h3 id="deck-net">Linux and networks</h3>
+<dl data-flashcards>
+<dt>pwd</dt><dd>Prints the current working folder.</dd>
+<dt>sudo</dt><dd>Runs a command with another user’s rights, usually the administrator’s.</dd>
+<dt>DNS</dt><dd>Translates names into IP addresses.</dd>
+<dt>DHCP</dt><dd>Gives devices their network settings automatically.</dd>
+<dt>SSH</dt><dd>Encrypted remote login, usually on port 22.</dd>
+<dt>man</dt><dd>Opens the manual page for a command.</dd>
+<dt>Default gateway</dt><dd>The router a device sends traffic to when the destination is outside the local network.</dd>
+</dl>
+</section>
+</div>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-about"><img src="assets/brand/logo-reversed.svg" alt="" width="413" height="96" loading="lazy">
+    <p><strong>Knowledge without barriers.</strong></p><p>OpenSTEM Initiative is an independent, student-led educational project. It is not a registered charity or company, and it is not affiliated with or endorsed by any organization it links to.</p></div>
+  <nav aria-label="Learn"><h2>Learn</h2><ul><li><a href='/library'>Resource library</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Learning tools</a></li><li><a href='/downloads'>Downloads</a></li></ul></nav><nav aria-label="Topics"><h2>Topics</h2><ul><li><a href='/hardware/'>Computer hardware</a></li><li><a href='/electronics/'>Electronics and ESP32</a></li><li><a href='/linux/'>Linux and homelab</a></li><li><a href='/engineering/'>Engineering and 3D printing</a></li></ul></nav><nav aria-label="The initiative"><h2>The initiative</h2><ul><li><a href='/about'>About</a></li><li><a href='/updates'>Updates and progress</a></li><li><a href='/sources'>Sources</a></li><li><a href='/brand'>Brand</a></li><li><a href='/privacy'>Privacy and accessibility</a></li></ul></nav>
+</div><div class="wrap footer-base"><p>© 2026 OpenSTEM Initiative. Version 1.0, updated <time datetime="2026-11-27">November 27, 2026</time>.</p>
+<p><a href="#top">Back to top</a></p></div></footer>
+</body>
+</html>

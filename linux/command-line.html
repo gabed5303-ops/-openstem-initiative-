@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=421521de-0700-442a-8e84-ffbfe9a6e072
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta property="og:image" content="https://openstem-initiative.netlify.app/.netlify/og-image/9d67430e529f47f389d4de8f8e25aedf.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Linux command line | OpenSTEM Initiative</title>
+<meta name="description" content="Move around, manage files, read help, understand permissions and install software safely.">
+<meta name="theme-color" content="#0B2545">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenSTEM Initiative">
+<meta property="og:title" content="The Linux command line | OpenSTEM Initiative">
+<meta property="og:description" content="Move around, manage files, read help, understand permissions and install software safely.">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body id="top" class="layout-guide" data-root="../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="topbar"><div class="wrap"><p>Knowledge without barriers.</p><p>Independent student-led educational project</p></div></div>
+<header class="site-header"><div class="wrap">
+  <a class='brand' href='/'><img src="../assets/brand/logo.svg" alt="OpenSTEM Initiative home" width="413" height="96"></a>
+  <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <div class="site-menu" id="site-menu">
+    <form class="header-search" action="../search.html" method="get" role="search">
+      <label class="sr-only" for="header-q">Search this site</label>
+      <input type="search" id="header-q" name="q" placeholder="Search the site">
+      <button type="submit">Search</button>
+    </form>
+    <nav aria-label="Main"><ul><li><a href='/library'>Library</a></li><li><a href='/hardware/'>Hardware</a></li><li><a href='/electronics/'>Electronics</a></li><li><a aria-current='true' href='/linux/'>Linux</a></li><li><a href='/engineering/'>Engineering</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Tools</a></li><li><a href='/downloads'>Downloads</a></li><li><a href='/about'>About</a></li></ul></nav>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="page-head"><div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href='/'>Home</a></li><li><a href='/linux/'>Linux and Homelab</a></li><li aria-current="page">The Linux command line</li></ol></nav><h1>The Linux command line</h1><p class="lead">Move around, manage files, read help, understand permissions and install software safely.</p><p class="page-meta"><span>Beginner</span><span>3 min read</span><span>Last reviewed <time datetime="2026-11-27">November 27, 2026</time></span></p></div></div><div class="wrap with-toc"><aside class="toc"><details open><summary>On this page</summary><nav aria-label="On this page"><ol><li><a href="#how-a-command-is-shaped">How a command is shaped</a></li><li><a href="#find-your-way-around">Find your way around</a></li><li><a href="#a-safe-practice-session">A safe practice session</a></li><li><a href="#search-and-combine">Search and combine</a></li><li><a href="#get-help">Get help</a></li><li><a href="#users-and-permissions">Users and permissions</a></li><li><a href="#install-software-and-updates">Install software and updates</a></li><li><a href="#your-first-script">Your first script</a></li><li><a href="#keep-practicing">Keep practicing</a></li><li><a href="#sources-title">Sources and further reading</a></li></ol></nav></details></aside><article class="prose"><p>The shell is a program that reads the commands you type. You can practice on any Linux computer, in a virtual machine, or in Windows Subsystem for Linux. macOS has a similar terminal, though some options differ.</p>
+<div class="callout safety"><span class="label">Read before you run</span><p>Never paste a command you do not understand, especially one beginning with <code>sudo</code>. The command <code>rm</code> deletes without a recycle bin.</p></div>
+
+<h2 id="how-a-command-is-shaped">How a command is shaped</h2>
+<pre><code>command  -options  arguments
+ls       -l        Documents</code></pre>
+<p>The prompt often ends in <code>$</code> for a normal user and <code>#</code> for the administrator (root). Do not type the prompt itself.</p>
+
+<h2 id="find-your-way-around">Find your way around</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td><code>pwd</code></td><td>Print the current folder.</td></tr>
+<tr><td><code>ls -la</code></td><td>List all files, including hidden ones, with details.</td></tr>
+<tr><td><code>cd practice</code></td><td>Move into the folder <code>practice</code>.</td></tr>
+<tr><td><code>cd ..</code></td><td>Go up one level.</td></tr>
+<tr><td><code>cd</code></td><td>Return to your home folder.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="a-safe-practice-session">A safe practice session</h2>
+<pre><code>cd
+mkdir practice
+cd practice
+echo "first note" > notes.txt      # create or overwrite a file
+echo "second line" >> notes.txt    # append to it
+cat notes.txt
+cp notes.txt copy.txt
+mv copy.txt archive.txt            # rename or move
+ls -l
+rm -i archive.txt                  # -i asks before deleting</code></pre>
+
+<h2 id="search-and-combine">Search and combine</h2>
+<pre><code>grep -n "second" notes.txt         # show matching lines with numbers
+find . -name "*.txt"               # find files by name
+wc -l notes.txt                    # count lines
+history | grep mkdir               # a pipe sends output to another command</code></pre>
+
+<h2 id="get-help">Get help</h2>
+<ul>
+  <li><code>man ls</code> opens the manual. Press <kbd>q</kbd> to quit and <kbd>/</kbd> to search.</li>
+  <li><code>ls --help</code> prints a shorter summary on most Linux systems.</li>
+  <li><kbd>Tab</kbd> completes names, the up arrow recalls commands and <kbd>Ctrl</kbd>+<kbd>C</kbd> stops a running command.</li>
+</ul>
+
+<h2 id="users-and-permissions">Users and permissions</h2>
+<p>Each file has an owner and a group, with read (<code>r</code>), write (<code>w</code>) and execute (<code>x</code>) permissions for the owner, group and everyone else.</p>
+<pre><code>-rwxr-xr--  1 sam students  120  script.sh
+ ^^^ owner: read, write, execute
+    ^^^ group: read, execute
+       ^^^ others: read</code></pre>
+<p>Numbers describe the same thing: read is 4, write is 2, execute is 1. Add them for each group. <code>chmod 754 script.sh</code> sets the permissions shown above. Experiment with the <a href='/tools#chmod'>permission calculator</a>. Avoid <code>chmod 777</code>: it lets every account on the system change the file.</p>
+
+<h2 id="install-software-and-updates">Install software and updates</h2>
+<p>On Debian and Ubuntu, software comes from signed package repositories:</p>
+<pre><code>sudo apt update              # refresh the list of available packages
+sudo apt upgrade             # install available upgrades
+apt search tree
+sudo apt install tree</code></pre>
+<p>Other distributions use different tools, such as <code>dnf</code> or <code>pacman</code>.</p>
+
+<h2 id="your-first-script">Your first script</h2>
+<pre><code>#!/usr/bin/env bash
+# system-info.sh: print a short report about this computer
+set -euo pipefail
+echo "Computer: $(hostname)"
+echo "Today:    $(date)"
+echo "Kernel:   $(uname -r)"
+df -h /</code></pre>
+<p>Save it, run <code>chmod u+x system-info.sh</code>, then <code>./system-info.sh</code>. A longer version is in the <a href='/downloads#system-report'>downloads</a>.</p>
+
+<h2 id="keep-practicing">Keep practicing</h2>
+<p>Try OverTheWire’s Bandit puzzles, which are designed for command-line practice, and the free book The Linux Command Line. Both are in the <a href='/library?topic=Linux+and+Homelab'>library</a>.</p>
+<section class="sources" aria-labelledby="sources-title"><h2 id="sources-title">Sources and further reading</h2><ol><li id="src-ubuntu-cli"><a href="https://ubuntu.com/tutorials/command-line-for-beginners" rel="noopener">The Linux command line for beginners<span class="ext" aria-hidden="true"> ↗</span></a>. Canonical (Ubuntu).</li><li id="src-missing-semester"><a href="https://missing.csail.mit.edu/" rel="noopener">The Missing Semester of Your CS Education<span class="ext" aria-hidden="true"> ↗</span></a>. Massachusetts Institute of Technology.</li></ol><p class="note">Links last checked <time datetime="2026-11-27">November 27, 2026</time>.</p></section><nav class="pager" aria-label="More guides"><a class='prev' href='/electronics/esp32-projects'><span>Previous guide</span>Three ESP32 starter projects</a><a class='next' href='/linux/networking'><span>Next guide</span>Home networking basics</a></nav></article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-about"><img src="../assets/brand/logo-reversed.svg" alt="" width="413" height="96" loading="lazy">
+    <p><strong>Knowledge without barriers.</strong></p><p>OpenSTEM Initiative is an independent, student-led educational project. It is not a registered charity or company, and it is not affiliated with or endorsed by any organization it links to.</p></div>
+  <nav aria-label="Learn"><h2>Learn</h2><ul><li><a href='/library'>Resource library</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Learning tools</a></li><li><a href='/downloads'>Downloads</a></li></ul></nav><nav aria-label="Topics"><h2>Topics</h2><ul><li><a href='/hardware/'>Computer hardware</a></li><li><a href='/electronics/'>Electronics and ESP32</a></li><li><a href='/linux/'>Linux and homelab</a></li><li><a href='/engineering/'>Engineering and 3D printing</a></li></ul></nav><nav aria-label="The initiative"><h2>The initiative</h2><ul><li><a href='/about'>About</a></li><li><a href='/updates'>Updates and progress</a></li><li><a href='/sources'>Sources</a></li><li><a href='/brand'>Brand</a></li><li><a href='/privacy'>Privacy and accessibility</a></li></ul></nav>
+</div><div class="wrap footer-base"><p>© 2026 OpenSTEM Initiative. Version 1.0, updated <time datetime="2026-11-27">November 27, 2026</time>.</p>
+<p><a href="#top">Back to top</a></p></div></footer>
+</body>
+</html>

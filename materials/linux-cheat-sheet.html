@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=421521de-0700-442a-8e84-ffbfe9a6e072
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta property="og:image" content="https://openstem-initiative.netlify.app/.netlify/og-image/9d67430e529f47f389d4de8f8e25aedf.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux command cheat sheet | OpenSTEM Initiative</title>
+<meta name="description" content="Everyday commands for files, help, permissions, packages and networks.">
+<meta name="theme-color" content="#0B2545">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenSTEM Initiative">
+<meta property="og:title" content="Linux command cheat sheet | OpenSTEM Initiative">
+<meta property="og:description" content="Everyday commands for files, help, permissions, packages and networks.">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body id="top" class="layout-page" data-root="../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="topbar"><div class="wrap"><p>Knowledge without barriers.</p><p>Independent student-led educational project</p></div></div>
+<header class="site-header"><div class="wrap">
+  <a class='brand' href='/'><img src="../assets/brand/logo.svg" alt="OpenSTEM Initiative home" width="413" height="96"></a>
+  <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <div class="site-menu" id="site-menu">
+    <form class="header-search" action="../search.html" method="get" role="search">
+      <label class="sr-only" for="header-q">Search this site</label>
+      <input type="search" id="header-q" name="q" placeholder="Search the site">
+      <button type="submit">Search</button>
+    </form>
+    <nav aria-label="Main"><ul><li><a href='/library'>Library</a></li><li><a href='/hardware/'>Hardware</a></li><li><a href='/electronics/'>Electronics</a></li><li><a href='/linux/'>Linux</a></li><li><a href='/engineering/'>Engineering</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Tools</a></li><li><a aria-current='true' href='/downloads'>Downloads</a></li><li><a href='/about'>About</a></li></ul></nav>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="page-head"><div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href='/'>Home</a></li><li><a href='/downloads'>Downloads</a></li><li aria-current="page">Linux command cheat sheet</li></ol></nav><h1>Linux command cheat sheet</h1><p class="lead">Everyday commands for files, help, permissions, packages and networks.</p></div></div><div class="wrap content prose"><p class="actions no-print"><a class="button" href="../downloads/linux-cheat-sheet.pdf" download>Download PDF</a> <button type="button" class="button secondary js-only" data-print>Print this page</button></p><p>For Debian and Ubuntu style systems. Read a command&#x27;s manual before using it with sudo.</p>
+<h2 id="moving-and-looking">Moving and looking</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Command</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td>pwd</td><td>Show the current folder</td></tr><tr><td>ls -la</td><td>List files with details</td></tr><tr><td>cd folder / cd .. / cd</td><td>Enter, go up, go home</td></tr><tr><td>less file</td><td>Read a file page by page (q quits)</td></tr></tbody></table></div>
+<h2 id="files">Files</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Command</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td>mkdir name</td><td>Make a folder</td></tr><tr><td>cp source copy</td><td>Copy a file</td></tr><tr><td>mv old new</td><td>Move or rename</td></tr><tr><td>rm -i file</td><td>Delete, asking first (no recycle bin)</td></tr><tr><td>grep -n word file</td><td>Search inside a file</td></tr><tr><td>find . -name &quot;*.txt&quot;</td><td>Find files by name</td></tr></tbody></table></div>
+<h2 id="help-and-processes">Help and processes</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Command</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td>man command</td><td>Read the manual</td></tr><tr><td>command --help</td><td>Short help</td></tr><tr><td>ps aux</td><td>List processes</td></tr><tr><td>df -h</td><td>Free disk space</td></tr><tr><td>free -h</td><td>Memory use</td></tr></tbody></table></div>
+<h2 id="permissions-and-software">Permissions and software</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Command</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td>chmod u+x script.sh</td><td>Make your script executable</td></tr><tr><td>chmod 644 file</td><td>Owner reads and writes; others read</td></tr><tr><td>sudo apt update</td><td>Refresh package lists</td></tr><tr><td>sudo apt upgrade</td><td>Install upgrades</td></tr><tr><td>sudo apt install name</td><td>Install a package</td></tr></tbody></table></div>
+<h2 id="networks-and-services">Networks and services</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th scope="col">Command</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td>ip address</td><td>Show network addresses</td></tr><tr><td>ip route</td><td>Show the default gateway</td></tr><tr><td>ping -c 4 host</td><td>Test reachability</td></tr><tr><td>ss -tln</td><td>List listening TCP ports</td></tr><tr><td>ssh user@host</td><td>Secure remote login</td></tr><tr><td>systemctl status name</td><td>Check a service</td></tr></tbody></table></div></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-about"><img src="../assets/brand/logo-reversed.svg" alt="" width="413" height="96" loading="lazy">
+    <p><strong>Knowledge without barriers.</strong></p><p>OpenSTEM Initiative is an independent, student-led educational project. It is not a registered charity or company, and it is not affiliated with or endorsed by any organization it links to.</p></div>
+  <nav aria-label="Learn"><h2>Learn</h2><ul><li><a href='/library'>Resource library</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Learning tools</a></li><li><a href='/downloads'>Downloads</a></li></ul></nav><nav aria-label="Topics"><h2>Topics</h2><ul><li><a href='/hardware/'>Computer hardware</a></li><li><a href='/electronics/'>Electronics and ESP32</a></li><li><a href='/linux/'>Linux and homelab</a></li><li><a href='/engineering/'>Engineering and 3D printing</a></li></ul></nav><nav aria-label="The initiative"><h2>The initiative</h2><ul><li><a href='/about'>About</a></li><li><a href='/updates'>Updates and progress</a></li><li><a href='/sources'>Sources</a></li><li><a href='/brand'>Brand</a></li><li><a href='/privacy'>Privacy and accessibility</a></li></ul></nav>
+</div><div class="wrap footer-base"><p>© 2026 OpenSTEM Initiative. Version 1.0, updated <time datetime="2026-11-27">November 27, 2026</time>.</p>
+<p><a href="#top">Back to top</a></p></div></footer>
+</body>
+</html>

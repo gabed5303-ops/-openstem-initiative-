@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=421521de-0700-442a-8e84-ffbfe9a6e072
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta property="og:image" content="https://openstem-initiative.netlify.app/.netlify/og-image/9d67430e529f47f389d4de8f8e25aedf.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get started with the ESP32 | OpenSTEM Initiative</title>
+<meta name="description" content="Set up the Arduino IDE, upload your first sketch and learn which pins are safe to use.">
+<meta name="theme-color" content="#0B2545">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenSTEM Initiative">
+<meta property="og:title" content="Get started with the ESP32 | OpenSTEM Initiative">
+<meta property="og:description" content="Set up the Arduino IDE, upload your first sketch and learn which pins are safe to use.">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body id="top" class="layout-guide" data-root="../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="topbar"><div class="wrap"><p>Knowledge without barriers.</p><p>Independent student-led educational project</p></div></div>
+<header class="site-header"><div class="wrap">
+  <a class='brand' href='/'><img src="../assets/brand/logo.svg" alt="OpenSTEM Initiative home" width="413" height="96"></a>
+  <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <div class="site-menu" id="site-menu">
+    <form class="header-search" action="../search.html" method="get" role="search">
+      <label class="sr-only" for="header-q">Search this site</label>
+      <input type="search" id="header-q" name="q" placeholder="Search the site">
+      <button type="submit">Search</button>
+    </form>
+    <nav aria-label="Main"><ul><li><a href='/library'>Library</a></li><li><a href='/hardware/'>Hardware</a></li><li><a aria-current='true' href='/electronics/'>Electronics</a></li><li><a href='/linux/'>Linux</a></li><li><a href='/engineering/'>Engineering</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Tools</a></li><li><a href='/downloads'>Downloads</a></li><li><a href='/about'>About</a></li></ul></nav>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="page-head"><div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href='/'>Home</a></li><li><a href='/electronics/'>Electronics and ESP32</a></li><li aria-current="page">Get started with the ESP32</li></ol></nav><h1>Get started with the ESP32</h1><p class="lead">Set up the Arduino IDE, upload your first sketch and learn which pins are safe to use.</p><p class="page-meta"><span>Beginner</span><span>3 min read</span><span>Last reviewed <time datetime="2026-11-27">November 27, 2026</time></span></p></div></div><div class="wrap with-toc"><aside class="toc"><details open><summary>On this page</summary><nav aria-label="On this page"><ol><li><a href="#what-you-need">What you need</a></li><li><a href="#install-board-support">Install board support</a></li><li><a href="#your-first-sketch-blink">Your first sketch: blink</a></li><li><a href="#pin-rules-that-prevent-damage-and-confusion">Pin rules that prevent damage and confusion</a></li><li><a href="#when-uploading-fails">When uploading fails</a></li><li><a href="#sources-title">Sources and further reading</a></li></ol></nav></details></aside><article class="prose"><p>The ESP32 is a family of microcontrollers from Espressif. A microcontroller runs one program that reads inputs and controls outputs. This guide uses a common development board based on the <strong>original ESP32</strong> chip. Newer variants (such as ESP32-S3 or ESP32-C3) have different pin layouts, so check your board’s documentation.</p>
+
+<h2 id="what-you-need">What you need</h2>
+<ul>
+  <li>An ESP32 development board</li>
+  <li>A USB cable that supports data (some cables only charge)</li>
+  <li>A computer with the free Arduino IDE<sup class="cite">[<a href="#src-arduino-software" aria-label="Source 1">1</a>]</sup></li>
+</ul>
+
+<h2 id="install-board-support">Install board support</h2>
+<ol class="steps">
+  <li>Open the Arduino IDE and go to the settings or preferences window.</li>
+  <li>In “Additional boards manager URLs”, add Espressif’s stable address:<sup class="cite">[<a href="#src-esp32-install" aria-label="Source 2">2</a>]</sup>
+<pre><code>https://espressif.github.io/arduino-esp32/package_esp32_index.json</code></pre></li>
+  <li>Open Boards Manager, search for <strong>esp32</strong> and install the package by Espressif Systems. The download is large.</li>
+  <li>Connect the board. Choose your board model (for many generic boards, “ESP32 Dev Module”) and the port that appears.</li>
+</ol>
+<div class="callout"><span class="label">About versions</span><p>These examples were written for the version 3 and version 4 series of the Arduino-ESP32 core. Older tutorials often use functions such as <code>ledcSetup</code> that were removed in version 3. When upgrading, read Espressif’s migration notes.<sup class="cite">[<a href="#src-esp32-migrate4" aria-label="Source 3">3</a>]</sup></p></div>
+
+<h2 id="your-first-sketch-blink">Your first sketch: blink</h2>
+<p>Many boards have an LED on GPIO 2, but not all. If yours does not, connect an LED and 330 Ω resistor from GPIO 2 to ground.</p>
+<pre><code>const int LED_PIN = 2;   // change if your board uses another pin
+
+void setup() {
+  pinMode(LED_PIN, OUTPUT);
+  Serial.begin(115200);
+}
+
+void loop() {
+  digitalWrite(LED_PIN, HIGH);
+  Serial.println("LED on");
+  delay(500);
+  digitalWrite(LED_PIN, LOW);
+  Serial.println("LED off");
+  delay(500);
+}</code></pre>
+<p>Select Upload. Then open the Serial Monitor and set it to 115200 baud to see the messages.</p>
+
+<h2 id="pin-rules-that-prevent-damage-and-confusion">Pin rules that prevent damage and confusion</h2>
+<ul>
+  <li><strong>The ESP32 uses 3.3 V logic.</strong> Do not connect 5 V signals directly to its pins; check the electrical limits in the datasheet.<sup class="cite">[<a href="#src-esp32-datasheet" aria-label="Source 4">4</a>]</sup></li>
+  <li><strong>GPIO 6–11</strong> are usually wired to the module’s flash memory. Leave them alone. Some modules also use GPIO 16–17.<sup class="cite">[<a href="#src-esp32-gpio" aria-label="Source 5">5</a>]</sup></li>
+  <li><strong>GPIO 34–39</strong> are input only and have no software-controlled pull-up or pull-down resistors.<sup class="cite">[<a href="#src-esp32-gpio" aria-label="Source 5">5</a>]</sup></li>
+  <li><strong>Strapping pins</strong> (including GPIO 0, 2, 5, 12 and 15) are read at start-up. External circuits on them can stop the board from booting.<sup class="cite">[<a href="#src-esp32-gpio" aria-label="Source 5">5</a>, <a href="#src-esp32-datasheet" aria-label="Source 4">4</a>]</sup></li>
+  <li><strong>ADC2 pins</strong> cannot be used for analog readings while Wi-Fi is active. Use ADC1 pins such as GPIO 32–39.<sup class="cite">[<a href="#src-esp32-gpio" aria-label="Source 5">5</a>]</sup></li>
+  <li>A pin can supply only a small current. Drive motors, relays and LED strips through a suitable driver circuit.</li>
+</ul>
+
+<h2 id="when-uploading-fails">When uploading fails</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th scope="col">Problem</th><th scope="col">Try this</th></tr></thead>
+<tbody>
+<tr><td>No port appears</td><td>Use a data cable and another USB socket. Install the USB-to-serial driver named by your board maker.</td></tr>
+<tr><td>“Failed to connect” during upload</td><td>Hold the BOOT button when the upload begins, then release it once writing starts.</td></tr>
+<tr><td>Unreadable text in Serial Monitor</td><td>Match the baud rate to <code>Serial.begin</code>.</td></tr>
+<tr><td>Board restarts repeatedly</td><td>Disconnect external wiring, check power, and read the error printed in the Serial Monitor.</td></tr>
+</tbody>
+</table></div>
+<p>Next: try the <a href='/electronics/esp32-projects'>three starter projects</a>.</p>
+<section class="sources" aria-labelledby="sources-title"><h2 id="sources-title">Sources and further reading</h2><ol><li id="src-arduino-software"><a href="https://www.arduino.cc/en/software" rel="noopener">Arduino IDE download<span class="ext" aria-hidden="true"> ↗</span></a>. Arduino.</li><li id="src-esp32-install"><a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html" rel="noopener">Installing the Arduino-ESP32 core<span class="ext" aria-hidden="true"> ↗</span></a>. Espressif Systems.</li><li id="src-esp32-migrate4"><a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/migration_guides/3.x_to_4.0.html" rel="noopener">Arduino-ESP32: migration from 3.x to 4.0<span class="ext" aria-hidden="true"> ↗</span></a>. Espressif Systems.</li><li id="src-esp32-datasheet"><a href="https://documentation.espressif.com/esp32_datasheet_en.pdf" rel="noopener">ESP32 series datasheet<span class="ext" aria-hidden="true"> ↗</span></a>. Espressif Systems.</li><li id="src-esp32-gpio"><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html" rel="noopener">ESP-IDF Programming Guide: GPIO<span class="ext" aria-hidden="true"> ↗</span></a>. Espressif Systems.</li></ol><p class="note">Links last checked <time datetime="2026-11-27">November 27, 2026</time>.</p></section><nav class="pager" aria-label="More guides"><a class='prev' href='/electronics/fundamentals'><span>Previous guide</span>Electronics fundamentals</a><a class='next' href='/electronics/esp32-projects'><span>Next guide</span>Three ESP32 starter projects</a></nav></article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-about"><img src="../assets/brand/logo-reversed.svg" alt="" width="413" height="96" loading="lazy">
+    <p><strong>Knowledge without barriers.</strong></p><p>OpenSTEM Initiative is an independent, student-led educational project. It is not a registered charity or company, and it is not affiliated with or endorsed by any organization it links to.</p></div>
+  <nav aria-label="Learn"><h2>Learn</h2><ul><li><a href='/library'>Resource library</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Learning tools</a></li><li><a href='/downloads'>Downloads</a></li></ul></nav><nav aria-label="Topics"><h2>Topics</h2><ul><li><a href='/hardware/'>Computer hardware</a></li><li><a href='/electronics/'>Electronics and ESP32</a></li><li><a href='/linux/'>Linux and homelab</a></li><li><a href='/engineering/'>Engineering and 3D printing</a></li></ul></nav><nav aria-label="The initiative"><h2>The initiative</h2><ul><li><a href='/about'>About</a></li><li><a href='/updates'>Updates and progress</a></li><li><a href='/sources'>Sources</a></li><li><a href='/brand'>Brand</a></li><li><a href='/privacy'>Privacy and accessibility</a></li></ul></nav>
+</div><div class="wrap footer-base"><p>© 2026 OpenSTEM Initiative. Version 1.0, updated <time datetime="2026-11-27">November 27, 2026</time>.</p>
+<p><a href="#top">Back to top</a></p></div></footer>
+</body>
+</html>

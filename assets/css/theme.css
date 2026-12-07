@@ -1,0 +1,25 @@
+/* OpenSTEM Initiative: navy, white and light blue. See brand/BRAND-GUIDELINES.md. */
+:root {
+  --primary: #0B2545;
+  --heading: #0B2545;
+  --accent: #1A66A8;
+  --link: #165C99;
+  --link-hover: #0B3D6B;
+  --light: #A9D4F5;
+  --light-strong: #6CB8EF;
+  --tint: #EFF6FC;
+  --text: #1D2733;
+  --muted: #4A5A6B;
+  --bg: #FFFFFF;
+  --border: #D3E0EC;
+  --field-border: #75879A;
+  --focus: #C25E00;
+  --highlight: #FFF1B8;
+  --code-bg: #0B1D33;
+  --footer-bg: #081C35;
+  --shadow: rgba(11, 37, 69, .10);
+  --radius: 10px;
+  --font-head: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --hero-art: url("../img/hero.svg");
+}
