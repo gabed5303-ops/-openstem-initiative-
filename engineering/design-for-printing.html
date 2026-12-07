@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=421521de-0700-442a-8e84-ffbfe9a6e072
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta property="og:image" content="https://openstem-initiative.netlify.app/.netlify/og-image/9d67430e529f47f389d4de8f8e25aedf.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design for printing and fix failed prints | OpenSTEM Initiative</title>
+<meta name="description" content="Choose orientation, allow for fit, model a simple part in code and diagnose common defects.">
+<meta name="theme-color" content="#0B2545">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenSTEM Initiative">
+<meta property="og:title" content="Design for printing and fix failed prints | OpenSTEM Initiative">
+<meta property="og:description" content="Choose orientation, allow for fit, model a simple part in code and diagnose common defects.">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body id="top" class="layout-guide" data-root="../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="topbar"><div class="wrap"><p>Knowledge without barriers.</p><p>Independent student-led educational project</p></div></div>
+<header class="site-header"><div class="wrap">
+  <a class='brand' href='/'><img src="../assets/brand/logo.svg" alt="OpenSTEM Initiative home" width="413" height="96"></a>
+  <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <div class="site-menu" id="site-menu">
+    <form class="header-search" action="../search.html" method="get" role="search">
+      <label class="sr-only" for="header-q">Search this site</label>
+      <input type="search" id="header-q" name="q" placeholder="Search the site">
+      <button type="submit">Search</button>
+    </form>
+    <nav aria-label="Main"><ul><li><a href='/library'>Library</a></li><li><a href='/hardware/'>Hardware</a></li><li><a href='/electronics/'>Electronics</a></li><li><a href='/linux/'>Linux</a></li><li><a aria-current='true' href='/engineering/'>Engineering</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Tools</a></li><li><a href='/downloads'>Downloads</a></li><li><a href='/about'>About</a></li></ul></nav>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="page-head"><div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href='/'>Home</a></li><li><a href='/engineering/'>Engineering and 3D Printing</a></li><li aria-current="page">Design for printing and fix failed prints</li></ol></nav><h1>Design for printing and fix failed prints</h1><p class="lead">Choose orientation, allow for fit, model a simple part in code and diagnose common defects.</p><p class="page-meta"><span>Intermediate</span><span>2 min read</span><span>Last reviewed <time datetime="2026-11-27">November 27, 2026</time></span></p></div></div><div class="wrap with-toc"><aside class="toc"><details open><summary>On this page</summary><nav aria-label="On this page"><ol><li><a href="#design-rules">Design rules</a></li><li><a href="#model-a-box-with-code">Model a box with code</a></li><li><a href="#diagnose-print-problems">Diagnose print problems</a></li><li><a href="#sources-title">Sources and further reading</a></li></ol></nav></details></aside><article class="prose"><p>A printable design considers how the machine builds it. These rules of thumb are starting points; test them on your own printer.</p>
+
+<h2 id="design-rules">Design rules</h2>
+<ul>
+  <li><strong>Flat base:</strong> give the first layer a broad, flat surface.</li>
+  <li><strong>Orientation affects strength.</strong> Parts usually break more easily between layers, so align layers to suit the main load.</li>
+  <li><strong>Overhangs:</strong> slopes up to about 45° from vertical often print without support, depending on cooling and material.</li>
+  <li><strong>Wall thickness:</strong> make thin walls a multiple of the printed line width.</li>
+  <li><strong>Clearance:</strong> parts that must fit together need a gap. Try 0.2–0.4 mm and print a small test piece first.</li>
+  <li><strong>Holes</strong> often print slightly small. Measure and adjust.</li>
+</ul>
+<p>Prusa’s modeling guide gives more detail with pictures.<sup class="cite">[<a href="#src-prusa-modeling" aria-label="Source 1">1</a>]</sup></p>
+
+<h2 id="model-a-box-with-code">Model a box with code</h2>
+<p>In OpenSCAD you describe shapes in a text file, so changing one number updates the whole design.<sup class="cite">[<a href="#src-openscad-docs" aria-label="Source 2">2</a>]</sup></p>
+<pre><code>// A simple open box. All sizes are in millimetres.
+inner = [60, 40, 20];   // width, depth, height inside
+wall  = 1.6;
+floor_thickness = 1.2;
+
+difference() {
+  cube([inner.x + 2*wall, inner.y + 2*wall, inner.z + floor_thickness]);
+  translate([wall, wall, floor_thickness])
+    cube([inner.x, inner.y, inner.z + 1]);   // +1 gives a clean opening
+}</code></pre>
+<p>Press <kbd>F5</kbd> to preview, <kbd>F6</kbd> to render, then export an STL. Download a version with a matching lid from <a href='/downloads#parametric-box'>downloads</a>.</p>
+
+<h2 id="diagnose-print-problems">Diagnose print problems</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th scope="col">What you see</th><th scope="col">Likely causes</th><th scope="col">Things to try</th></tr></thead>
+<tbody>
+<tr><td>Part does not stick</td><td>Dirty surface, nozzle too high, wrong bed temperature</td><td>Clean the surface, level or calibrate the first layer, add a brim.</td></tr>
+<tr><td>Corners lift (warping)</td><td>Uneven cooling and shrinkage</td><td>Brim, draught shield or enclosure, suitable bed temperature.</td></tr>
+<tr><td>Fine strings</td><td>Wet filament, high temperature, retraction settings</td><td>Dry the filament, lower temperature in small steps, tune retraction.</td></tr>
+<tr><td>Gaps in layers (under-extrusion)</td><td>Partial clog, wrong diameter, printing too fast</td><td>Check settings, slow down, clean or replace the nozzle as the manual describes.</td></tr>
+<tr><td>Shifted layers</td><td>Knock, loose belt or pulley, speed too high</td><td>Inspect with power off and tighten as the manual describes.</td></tr>
+<tr><td>Rough or sagging overhangs</td><td>Too steep or not enough cooling</td><td>Reorient, add supports, adjust cooling.</td></tr>
+</tbody>
+</table></div>
+<p>Change one setting at a time and label your test prints. Your printer maker’s help pages are the best guide for hardware adjustments.<sup class="cite">[<a href="#src-prusa-help" aria-label="Source 3">3</a>]</sup></p>
+<section class="sources" aria-labelledby="sources-title"><h2 id="sources-title">Sources and further reading</h2><ol><li id="src-prusa-modeling"><a href="https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135" rel="noopener">Modeling with 3D printing in mind<span class="ext" aria-hidden="true"> ↗</span></a>. Prusa Research.</li><li id="src-openscad-docs"><a href="https://openscad.org/documentation.html" rel="noopener">OpenSCAD documentation<span class="ext" aria-hidden="true"> ↗</span></a>. OpenSCAD project.</li><li id="src-prusa-help"><a href="https://help.prusa3d.com/" rel="noopener">Prusa knowledge base<span class="ext" aria-hidden="true"> ↗</span></a>. Prusa Research.</li></ol><p class="note">Links last checked <time datetime="2026-11-27">November 27, 2026</time>.</p></section><nav class="pager" aria-label="More guides"><a class='prev' href='/engineering/3d-printing'><span>Previous guide</span>3D printing basics and safety</a></nav></article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-about"><img src="../assets/brand/logo-reversed.svg" alt="" width="413" height="96" loading="lazy">
+    <p><strong>Knowledge without barriers.</strong></p><p>OpenSTEM Initiative is an independent, student-led educational project. It is not a registered charity or company, and it is not affiliated with or endorsed by any organization it links to.</p></div>
+  <nav aria-label="Learn"><h2>Learn</h2><ul><li><a href='/library'>Resource library</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Learning tools</a></li><li><a href='/downloads'>Downloads</a></li></ul></nav><nav aria-label="Topics"><h2>Topics</h2><ul><li><a href='/hardware/'>Computer hardware</a></li><li><a href='/electronics/'>Electronics and ESP32</a></li><li><a href='/linux/'>Linux and homelab</a></li><li><a href='/engineering/'>Engineering and 3D printing</a></li></ul></nav><nav aria-label="The initiative"><h2>The initiative</h2><ul><li><a href='/about'>About</a></li><li><a href='/updates'>Updates and progress</a></li><li><a href='/sources'>Sources</a></li><li><a href='/brand'>Brand</a></li><li><a href='/privacy'>Privacy and accessibility</a></li></ul></nav>
+</div><div class="wrap footer-base"><p>© 2026 OpenSTEM Initiative. Version 1.0, updated <time datetime="2026-11-27">November 27, 2026</time>.</p>
+<p><a href="#top">Back to top</a></p></div></footer>
+</body>
+</html>

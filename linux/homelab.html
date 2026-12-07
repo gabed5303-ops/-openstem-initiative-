@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=421521de-0700-442a-8e84-ffbfe9a6e072
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta property="og:image" content="https://openstem-initiative.netlify.app/.netlify/og-image/9d67430e529f47f389d4de8f8e25aedf.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build your first homelab | OpenSTEM Initiative</title>
+<meta name="description" content="Install a Linux server on spare hardware or a virtual machine, secure remote access and back it up.">
+<meta name="theme-color" content="#0B2545">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenSTEM Initiative">
+<meta property="og:title" content="Build your first homelab | OpenSTEM Initiative">
+<meta property="og:description" content="Install a Linux server on spare hardware or a virtual machine, secure remote access and back it up.">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body id="top" class="layout-guide" data-root="../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="topbar"><div class="wrap"><p>Knowledge without barriers.</p><p>Independent student-led educational project</p></div></div>
+<header class="site-header"><div class="wrap">
+  <a class='brand' href='/'><img src="../assets/brand/logo.svg" alt="OpenSTEM Initiative home" width="413" height="96"></a>
+  <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <div class="site-menu" id="site-menu">
+    <form class="header-search" action="../search.html" method="get" role="search">
+      <label class="sr-only" for="header-q">Search this site</label>
+      <input type="search" id="header-q" name="q" placeholder="Search the site">
+      <button type="submit">Search</button>
+    </form>
+    <nav aria-label="Main"><ul><li><a href='/library'>Library</a></li><li><a href='/hardware/'>Hardware</a></li><li><a href='/electronics/'>Electronics</a></li><li><a aria-current='true' href='/linux/'>Linux</a></li><li><a href='/engineering/'>Engineering</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Tools</a></li><li><a href='/downloads'>Downloads</a></li><li><a href='/about'>About</a></li></ul></nav>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="page-head"><div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href='/'>Home</a></li><li><a href='/linux/'>Linux and Homelab</a></li><li aria-current="page">Build your first homelab</li></ol></nav><h1>Build your first homelab</h1><p class="lead">Install a Linux server on spare hardware or a virtual machine, secure remote access and back it up.</p><p class="page-meta"><span>Intermediate</span><span>3 min read</span><span>Last reviewed <time datetime="2026-11-27">November 27, 2026</time></span></p></div></div><div class="wrap with-toc"><aside class="toc"><details open><summary>On this page</summary><nav aria-label="On this page"><ol><li><a href="#pick-hardware">Pick hardware</a></li><li><a href="#choose-and-install-a-system">Choose and install a system</a></li><li><a href="#first-tasks-after-installing">First tasks after installing</a></li><li><a href="#sign-in-with-ssh-keys">Sign in with SSH keys</a></li><li><a href="#turn-on-a-firewall">Turn on a firewall</a></li><li><a href="#add-one-service-at-a-time">Add one service at a time</a></li><li><a href="#backups-and-remote-access">Backups and remote access</a></li><li><a href="#sources-title">Sources and further reading</a></li></ol></nav></details></aside><article class="prose"><div class="callout danger"><span class="label">Installing erases disks</span><p>An operating system installer can delete everything on a drive. Back up first, practice in a virtual machine and double-check the target disk.</p></div>
+
+<h2 id="pick-hardware">Pick hardware</h2>
+<ul>
+  <li><strong>Virtual machine:</strong> the safest start; nothing on your real system needs to change.</li>
+  <li><strong>Old laptop or desktop:</strong> a 64-bit computer is the sensible minimum. Debian 13 no longer provides an installer for 32-bit i386 computers.<sup class="cite">[<a href="#src-debian-releases" aria-label="Source 1">1</a>]</sup> Laptops include a screen and a battery, but check that the battery is not swollen.</li>
+  <li><strong>Single-board computer:</strong> small and quiet; check that your software supports its processor.</li>
+</ul>
+<p>Memory and disk needs depend on what you run. Debian’s installation guide publishes minimum figures for a basic system.<sup class="cite">[<a href="#src-debian-reqs" aria-label="Source 2">2</a>]</sup></p>
+
+<h2 id="choose-and-install-a-system">Choose and install a system</h2>
+<p>Debian stable and Ubuntu Server long-term support (LTS) releases are common, well-documented choices. As of November 2026, Debian 13 “trixie” is Debian’s stable release.<sup class="cite">[<a href="#src-debian-releases" aria-label="Source 1">1</a>]</sup></p>
+<ol class="steps">
+  <li>Download the installer from the official site.<sup class="cite">[<a href="#src-ubuntu-server" aria-label="Source 3">3</a>, <a href="#src-debian-install" aria-label="Source 4">4</a>]</sup> Verify the checksum the project publishes.</li>
+  <li>Write it to a USB drive with an imaging tool. This erases the USB drive.</li>
+  <li>Boot from USB, follow the installer and create a normal user with a strong, unique passphrase.</li>
+  <li>When offered, install the SSH server and skip anything you do not need.</li>
+</ol>
+
+<h2 id="first-tasks-after-installing">First tasks after installing</h2>
+<pre><code>sudo apt update &amp;&amp; sudo apt upgrade
+ip address        # note the server's address</code></pre>
+<p>Turn on automatic security updates, and check that they actually run.<sup class="cite">[<a href="#src-ubuntu-updates" aria-label="Source 5">5</a>]</sup></p>
+
+<h2 id="sign-in-with-ssh-keys">Sign in with SSH keys</h2>
+<p>Run these on your <strong>own computer</strong>, replacing the user name and address:<sup class="cite">[<a href="#src-openssh" aria-label="Source 6">6</a>]</sup></p>
+<pre><code>ssh-keygen -t ed25519
+ssh-copy-id sam@192.168.1.50
+ssh sam@192.168.1.50</code></pre>
+<p>Protect the private key with a passphrase and never share it. <code>ssh-copy-id</code> is not available on every system; if it is missing, add the contents of your <code>.pub</code> file to <code>~/.ssh/authorized_keys</code> on the server.</p>
+<p>After key sign-in works, you can turn off password sign-in. Keep your current session open while testing so you cannot lock yourself out. On the server, create <code>/etc/ssh/sshd_config.d/00-keys-only.conf</code>:</p>
+<pre><code>PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin no</code></pre>
+<pre><code>sudo sshd -t                      # check the configuration for mistakes
+sudo systemctl reload-or-restart ssh
+sudo sshd -T | grep -i passwordauthentication   # confirm the setting in use</code></pre>
+<p>Then open a second terminal and confirm you can still sign in.</p>
+
+<h2 id="turn-on-a-firewall">Turn on a firewall</h2>
+<p>Allow SSH <em>before</em> enabling the firewall.<sup class="cite">[<a href="#src-ubuntu-firewall" aria-label="Source 7">7</a>]</sup> (On Debian, install it first with <code>sudo apt install ufw</code>.)</p>
+<pre><code>sudo ufw allow OpenSSH
+sudo ufw enable
+sudo ufw status verbose</code></pre>
+<div class="callout safety"><span class="label">Containers and firewalls</span><p>Ports published by Docker bypass ufw rules. Publish to <code>127.0.0.1</code> or a specific local address when a service should not be reachable by others, and read Docker’s firewall documentation.<sup class="cite">[<a href="#src-docker-firewall" aria-label="Source 8">8</a>]</sup></p></div>
+
+<h2 id="add-one-service-at-a-time">Add one service at a time</h2>
+<p>Good first projects are a file-sync tool, a local wiki or a network dashboard. If you use containers, follow Docker’s official installation instructions.<sup class="cite">[<a href="#src-docker-install" aria-label="Source 9">9</a>]</sup> For each service, write down what it does, which ports it uses, where its data lives and how to update it.</p>
+
+<h2 id="backups-and-remote-access">Backups and remote access</h2>
+<ul>
+  <li>Keep important data in more than one place, including a copy away from the server.</li>
+  <li>Test a restore. A backup you have never restored is only a hope.</li>
+  <li>Keep services inside your home network at first. If you need access from outside, learn about a properly configured VPN instead of opening ports.</li>
+  <li>Follow your household and internet provider rules, and shut down machines you no longer maintain.</li>
+</ul>
+<p>Plan your build with the <a href='/materials/homelab-plan'>homelab planning worksheet</a>.</p>
+<section class="sources" aria-labelledby="sources-title"><h2 id="sources-title">Sources and further reading</h2><ol><li id="src-debian-releases"><a href="https://www.debian.org/releases/" rel="noopener">Debian releases<span class="ext" aria-hidden="true"> ↗</span></a>. Debian Project.</li><li id="src-debian-reqs"><a href="https://www.debian.org/releases/stable/amd64/ch03s04.en.html" rel="noopener">Debian installation guide: minimum hardware requirements<span class="ext" aria-hidden="true"> ↗</span></a>. Debian Project.</li><li id="src-ubuntu-server"><a href="https://ubuntu.com/download/server" rel="noopener">Download Ubuntu Server<span class="ext" aria-hidden="true"> ↗</span></a>. Canonical (Ubuntu).</li><li id="src-debian-install"><a href="https://www.debian.org/releases/stable/installmanual" rel="noopener">Debian installation guide<span class="ext" aria-hidden="true"> ↗</span></a>. Debian Project.</li><li id="src-ubuntu-updates"><a href="https://ubuntu.com/server/docs/how-to/software/automatic-updates/" rel="noopener">Ubuntu Server documentation: automatic updates<span class="ext" aria-hidden="true"> ↗</span></a>. Canonical (Ubuntu).</li><li id="src-openssh"><a href="https://www.openssh.org/manual.html" rel="noopener">OpenSSH manual pages<span class="ext" aria-hidden="true"> ↗</span></a>. OpenBSD Project.</li><li id="src-ubuntu-firewall"><a href="https://ubuntu.com/server/docs/how-to/security/firewalls/" rel="noopener">Ubuntu Server documentation: firewalls<span class="ext" aria-hidden="true"> ↗</span></a>. Canonical (Ubuntu).</li><li id="src-docker-firewall"><a href="https://docs.docker.com/engine/network/packet-filtering-firewalls/" rel="noopener">Packet filtering and firewalls<span class="ext" aria-hidden="true"> ↗</span></a>. Docker.</li><li id="src-docker-install"><a href="https://docs.docker.com/engine/install/" rel="noopener">Install Docker Engine<span class="ext" aria-hidden="true"> ↗</span></a>. Docker.</li></ol><p class="note">Links last checked <time datetime="2026-11-27">November 27, 2026</time>.</p></section><nav class="pager" aria-label="More guides"><a class='prev' href='/linux/networking'><span>Previous guide</span>Home networking basics</a><a class='next' href='/engineering/design-process'><span>Next guide</span>The engineering design process</a></nav></article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-about"><img src="../assets/brand/logo-reversed.svg" alt="" width="413" height="96" loading="lazy">
+    <p><strong>Knowledge without barriers.</strong></p><p>OpenSTEM Initiative is an independent, student-led educational project. It is not a registered charity or company, and it is not affiliated with or endorsed by any organization it links to.</p></div>
+  <nav aria-label="Learn"><h2>Learn</h2><ul><li><a href='/library'>Resource library</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Learning tools</a></li><li><a href='/downloads'>Downloads</a></li></ul></nav><nav aria-label="Topics"><h2>Topics</h2><ul><li><a href='/hardware/'>Computer hardware</a></li><li><a href='/electronics/'>Electronics and ESP32</a></li><li><a href='/linux/'>Linux and homelab</a></li><li><a href='/engineering/'>Engineering and 3D printing</a></li></ul></nav><nav aria-label="The initiative"><h2>The initiative</h2><ul><li><a href='/about'>About</a></li><li><a href='/updates'>Updates and progress</a></li><li><a href='/sources'>Sources</a></li><li><a href='/brand'>Brand</a></li><li><a href='/privacy'>Privacy and accessibility</a></li></ul></nav>
+</div><div class="wrap footer-base"><p>© 2026 OpenSTEM Initiative. Version 1.0, updated <time datetime="2026-11-27">November 27, 2026</time>.</p>
+<p><a href="#top">Back to top</a></p></div></footer>
+</body>
+</html>

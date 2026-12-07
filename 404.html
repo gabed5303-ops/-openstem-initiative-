@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=421521de-0700-442a-8e84-ffbfe9a6e072
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta property="og:image" content="https://openstem-initiative.netlify.app/.netlify/og-image/9d67430e529f47f389d4de8f8e25aedf.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found | OpenSTEM Initiative</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;margin:0;color:#1f2933;background:#fff;line-height:1.6}
+header{background:#0B2545;color:#fff;padding:1rem 1.25rem;font-weight:700}
+main{max-width:36rem;margin:3rem auto;padding:0 1.25rem}
+a{color:#0B2545;font-weight:600}
+</style>
+</head>
+<body>
+<header>OpenSTEM Initiative</header>
+<main>
+<h1>Page not found</h1>
+<p>The address may be mistyped, or the page may have moved.</p>
+<p><a id="home" href="/">Go to the home page</a></p>
+</main>
+<script>
+// On username.github.io/repository/ the home page is the first folder of the address.
+(function () {
+  var configured = "";
+  // Keep the configured address only when the page is really being served from it.
+  if (configured && new URL(configured).host === location.host) return;
+  var parts = location.pathname.split("/").filter(Boolean);
+  var onProjectSite = /\.github\.io$/.test(location.hostname) && parts.length && !/\.html$/.test(parts[0]);
+  document.getElementById("home").href = onProjectSite ? "/" + parts[0] + "/" : "/";
+})();
+</script>
+</body>
+</html>

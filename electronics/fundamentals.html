@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=421521de-0700-442a-8e84-ffbfe9a6e072
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta property="og:image" content="https://openstem-initiative.netlify.app/.netlify/og-image/9d67430e529f47f389d4de8f8e25aedf.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electronics fundamentals | OpenSTEM Initiative</title>
+<meta name="description" content="Voltage, current, resistance, Ohm’s law, resistor colors, breadboards and multimeter safety.">
+<meta name="theme-color" content="#0B2545">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenSTEM Initiative">
+<meta property="og:title" content="Electronics fundamentals | OpenSTEM Initiative">
+<meta property="og:description" content="Voltage, current, resistance, Ohm’s law, resistor colors, breadboards and multimeter safety.">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body id="top" class="layout-guide" data-root="../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="topbar"><div class="wrap"><p>Knowledge without barriers.</p><p>Independent student-led educational project</p></div></div>
+<header class="site-header"><div class="wrap">
+  <a class='brand' href='/'><img src="../assets/brand/logo.svg" alt="OpenSTEM Initiative home" width="413" height="96"></a>
+  <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <div class="site-menu" id="site-menu">
+    <form class="header-search" action="../search.html" method="get" role="search">
+      <label class="sr-only" for="header-q">Search this site</label>
+      <input type="search" id="header-q" name="q" placeholder="Search the site">
+      <button type="submit">Search</button>
+    </form>
+    <nav aria-label="Main"><ul><li><a href='/library'>Library</a></li><li><a href='/hardware/'>Hardware</a></li><li><a aria-current='true' href='/electronics/'>Electronics</a></li><li><a href='/linux/'>Linux</a></li><li><a href='/engineering/'>Engineering</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Tools</a></li><li><a href='/downloads'>Downloads</a></li><li><a href='/about'>About</a></li></ul></nav>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="page-head"><div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href='/'>Home</a></li><li><a href='/electronics/'>Electronics and ESP32</a></li><li aria-current="page">Electronics fundamentals</li></ol></nav><h1>Electronics fundamentals</h1><p class="lead">Voltage, current, resistance, Ohm’s law, resistor colors, breadboards and multimeter safety.</p><p class="page-meta"><span>Beginner</span><span>3 min read</span><span>Last reviewed <time datetime="2026-11-27">November 27, 2026</time></span></p></div></div><div class="wrap with-toc"><aside class="toc"><details open><summary>On this page</summary><nav aria-label="On this page"><ol><li><a href="#voltage-current-and-resistance">Voltage, current and resistance</a></li><li><a href="#ohm-s-law-and-power">Ohm’s law and power</a></li><li><a href="#series-and-parallel">Series and parallel</a></li><li><a href="#resistor-color-codes">Resistor color codes</a></li><li><a href="#breadboards">Breadboards</a></li><li><a href="#your-first-circuit-an-led">Your first circuit: an LED</a></li><li><a href="#using-a-multimeter">Using a multimeter</a></li><li><a href="#sources-title">Sources and further reading</a></li></ol></nav></details></aside><article class="prose"><div class="callout safety"><span class="label">Work at low voltage only</span><p>These lessons use USB power or small batteries. Never connect breadboard projects to mains electricity. Do not short-circuit batteries; they can overheat or catch fire.</p></div>
+
+<h2 id="voltage-current-and-resistance">Voltage, current and resistance</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th scope="col">Quantity</th><th scope="col">Symbol</th><th scope="col">Unit</th><th scope="col">Meaning</th></tr></thead>
+<tbody>
+<tr><th scope="row">Voltage</th><td>V</td><td>volt (V)</td><td>Energy per unit charge between two points: the “push”.</td></tr>
+<tr><th scope="row">Current</th><td>I</td><td>ampere (A)</td><td>Rate at which charge flows.</td></tr>
+<tr><th scope="row">Resistance</th><td>R</td><td>ohm (Ω)</td><td>Opposition to current.</td></tr>
+<tr><th scope="row">Power</th><td>P</td><td>watt (W)</td><td>Rate at which energy is transferred.</td></tr>
+</tbody>
+</table></div>
+<p>These are SI units or units derived from them.<sup class="cite">[<a href="#src-nist-si" aria-label="Source 1">1</a>]</sup> Current needs a complete loop: if the circuit is open, current stops.</p>
+
+<h2 id="ohm-s-law-and-power">Ohm’s law and power</h2>
+<p>For a resistor at a steady temperature, voltage, current and resistance are linked:<sup class="cite">[<a href="#src-sparkfun-ohm" aria-label="Source 2">2</a>]</sup></p>
+<pre><code>V = I × R        I = V / R        R = V / I
+P = V × I</code></pre>
+<p><strong>Worked example.</strong> A 1 kΩ resistor sits across 5 V. The current is 5 ÷ 1000 = 0.005 A, or 5 mA. The power is 5 × 0.005 = 0.025 W, well within a common quarter-watt resistor. Check your own examples with the <a href='/tools#ohm'>Ohm’s law calculator</a>.</p>
+
+<h2 id="series-and-parallel">Series and parallel</h2>
+<ul>
+  <li><strong>Series:</strong> parts share one path. The same current flows through each, and resistances add: R = R1 + R2.</li>
+  <li><strong>Parallel:</strong> parts connect across the same two points. Each has the same voltage, and the total resistance is lower than the smallest branch: 1/R = 1/R1 + 1/R2.</li>
+</ul>
+
+<h2 id="resistor-color-codes">Resistor color codes</h2>
+<p>On a four-band resistor, the first two bands are digits, the third is a multiplier and the fourth shows tolerance.<sup class="cite">[<a href="#src-sparkfun-resistors" aria-label="Source 3">3</a>]</sup></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th scope="col">Color</th><th scope="col">Digit</th><th scope="col">Multiplier</th></tr></thead>
+<tbody>
+<tr><td>Black</td><td>0</td><td>×1</td></tr><tr><td>Brown</td><td>1</td><td>×10</td></tr><tr><td>Red</td><td>2</td><td>×100</td></tr><tr><td>Orange</td><td>3</td><td>×1,000</td></tr><tr><td>Yellow</td><td>4</td><td>×10,000</td></tr><tr><td>Green</td><td>5</td><td>×100,000</td></tr><tr><td>Blue</td><td>6</td><td>×1,000,000</td></tr><tr><td>Violet</td><td>7</td><td>×10,000,000</td></tr><tr><td>Grey</td><td>8</td><td>×100,000,000</td></tr><tr><td>White</td><td>9</td><td>×1,000,000,000</td></tr>
+</tbody>
+</table></div>
+<p>A gold tolerance band means ±5%. So yellow, violet, red, gold reads 4, 7, ×100: 4.7 kΩ ±5%. Try the <a href='/tools#resistor'>color code decoder</a>.</p>
+
+<h2 id="breadboards">Breadboards</h2>
+<p>A breadboard connects parts without solder. In the central area, the holes in each short row of five are joined; the gap down the middle separates the two sides. The long side rails usually carry power and ground, but some boards split them halfway, so check with a meter.<sup class="cite">[<a href="#src-sparkfun-breadboard" aria-label="Source 4">4</a>]</sup></p>
+
+<h2 id="your-first-circuit-an-led">Your first circuit: an LED</h2>
+<p>An LED lets current pass in one direction and needs something to limit that current.<sup class="cite">[<a href="#src-sparkfun-leds" aria-label="Source 5">5</a>]</sup> The longer leg is usually the positive anode.</p>
+<ol>
+  <li>With power disconnected, wire: positive supply → resistor → LED anode → LED cathode → negative supply.</li>
+  <li>Choose the resistor using <code>R = (supply voltage − LED forward voltage) / current</code>.</li>
+  <li>Example: 5 V supply, a red LED dropping about 2 V, 10 mA target: (5 − 2) ÷ 0.01 = 300 Ω. Use the next standard value, 330 Ω.</li>
+  <li>Check the wiring, then apply power.</li>
+</ol>
+<p>Forward voltage varies between LEDs, so read the datasheet when it matters. The <a href='/tools#led'>LED resistor calculator</a> does the arithmetic.</p>
+
+<h2 id="using-a-multimeter">Using a multimeter</h2>
+<ul>
+  <li><strong>Voltage:</strong> probes across the part (in parallel), circuit powered.</li>
+  <li><strong>Resistance and continuity:</strong> circuit unpowered, ideally with the part removed.</li>
+  <li><strong>Current:</strong> meter in series, with the leads in the current sockets. Putting a meter set to current across a supply short-circuits it.</li>
+</ul>
+<p>Read the meter’s manual and stay within its ratings.<sup class="cite">[<a href="#src-sparkfun-multimeter" aria-label="Source 6">6</a>]</sup></p>
+<section class="sources" aria-labelledby="sources-title"><h2 id="sources-title">Sources and further reading</h2><ol><li id="src-nist-si"><a href="https://www.nist.gov/pml/owm/metric-si/si-units" rel="noopener">SI units<span class="ext" aria-hidden="true"> ↗</span></a>. National Institute of Standards and Technology (NIST).</li><li id="src-sparkfun-ohm"><a href="https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law" rel="noopener">Voltage, current, resistance, and Ohm’s law<span class="ext" aria-hidden="true"> ↗</span></a>. SparkFun Electronics.</li><li id="src-sparkfun-resistors"><a href="https://learn.sparkfun.com/tutorials/resistors" rel="noopener">Resistors<span class="ext" aria-hidden="true"> ↗</span></a>. SparkFun Electronics.</li><li id="src-sparkfun-breadboard"><a href="https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard" rel="noopener">How to use a breadboard<span class="ext" aria-hidden="true"> ↗</span></a>. SparkFun Electronics.</li><li id="src-sparkfun-leds"><a href="https://learn.sparkfun.com/tutorials/light-emitting-diodes-leds" rel="noopener">Light-emitting diodes (LEDs)<span class="ext" aria-hidden="true"> ↗</span></a>. SparkFun Electronics.</li><li id="src-sparkfun-multimeter"><a href="https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter" rel="noopener">How to use a multimeter<span class="ext" aria-hidden="true"> ↗</span></a>. SparkFun Electronics.</li><li id="src-openstax-physics2"><a href="https://openstax.org/details/books/university-physics-volume-2" rel="noopener">University Physics, Volume 2<span class="ext" aria-hidden="true"> ↗</span></a>. OpenStax, Rice University.</li></ol><p class="note">Links last checked <time datetime="2026-11-27">November 27, 2026</time>.</p></section><nav class="pager" aria-label="More guides"><a class='prev' href='/hardware/troubleshooting'><span>Previous guide</span>Troubleshoot a computer methodically</a><a class='next' href='/electronics/esp32-getting-started'><span>Next guide</span>Get started with the ESP32</a></nav></article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-about"><img src="../assets/brand/logo-reversed.svg" alt="" width="413" height="96" loading="lazy">
+    <p><strong>Knowledge without barriers.</strong></p><p>OpenSTEM Initiative is an independent, student-led educational project. It is not a registered charity or company, and it is not affiliated with or endorsed by any organization it links to.</p></div>
+  <nav aria-label="Learn"><h2>Learn</h2><ul><li><a href='/library'>Resource library</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Learning tools</a></li><li><a href='/downloads'>Downloads</a></li></ul></nav><nav aria-label="Topics"><h2>Topics</h2><ul><li><a href='/hardware/'>Computer hardware</a></li><li><a href='/electronics/'>Electronics and ESP32</a></li><li><a href='/linux/'>Linux and homelab</a></li><li><a href='/engineering/'>Engineering and 3D printing</a></li></ul></nav><nav aria-label="The initiative"><h2>The initiative</h2><ul><li><a href='/about'>About</a></li><li><a href='/updates'>Updates and progress</a></li><li><a href='/sources'>Sources</a></li><li><a href='/brand'>Brand</a></li><li><a href='/privacy'>Privacy and accessibility</a></li></ul></nav>
+</div><div class="wrap footer-base"><p>© 2026 OpenSTEM Initiative. Version 1.0, updated <time datetime="2026-11-27">November 27, 2026</time>.</p>
+<p><a href="#top">Back to top</a></p></div></footer>
+</body>
+</html>

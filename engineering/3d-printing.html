@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=421521de-0700-442a-8e84-ffbfe9a6e072
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta property="og:image" content="https://openstem-initiative.netlify.app/.netlify/og-image/9d67430e529f47f389d4de8f8e25aedf.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D printing basics and safety | OpenSTEM Initiative</title>
+<meta name="description" content="How filament printing works, common materials, slicer settings and how to reduce health and fire risks.">
+<meta name="theme-color" content="#0B2545">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenSTEM Initiative">
+<meta property="og:title" content="3D printing basics and safety | OpenSTEM Initiative">
+<meta property="og:description" content="How filament printing works, common materials, slicer settings and how to reduce health and fire risks.">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body id="top" class="layout-guide" data-root="../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="topbar"><div class="wrap"><p>Knowledge without barriers.</p><p>Independent student-led educational project</p></div></div>
+<header class="site-header"><div class="wrap">
+  <a class='brand' href='/'><img src="../assets/brand/logo.svg" alt="OpenSTEM Initiative home" width="413" height="96"></a>
+  <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <div class="site-menu" id="site-menu">
+    <form class="header-search" action="../search.html" method="get" role="search">
+      <label class="sr-only" for="header-q">Search this site</label>
+      <input type="search" id="header-q" name="q" placeholder="Search the site">
+      <button type="submit">Search</button>
+    </form>
+    <nav aria-label="Main"><ul><li><a href='/library'>Library</a></li><li><a href='/hardware/'>Hardware</a></li><li><a href='/electronics/'>Electronics</a></li><li><a href='/linux/'>Linux</a></li><li><a aria-current='true' href='/engineering/'>Engineering</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Tools</a></li><li><a href='/downloads'>Downloads</a></li><li><a href='/about'>About</a></li></ul></nav>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="page-head"><div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href='/'>Home</a></li><li><a href='/engineering/'>Engineering and 3D Printing</a></li><li aria-current="page">3D printing basics and safety</li></ol></nav><h1>3D printing basics and safety</h1><p class="lead">How filament printing works, common materials, slicer settings and how to reduce health and fire risks.</p><p class="page-meta"><span>Beginner</span><span>2 min read</span><span>Last reviewed <time datetime="2026-11-27">November 27, 2026</time></span></p></div></div><div class="wrap with-toc"><aside class="toc"><details open><summary>On this page</summary><nav aria-label="On this page"><ol><li><a href="#safety-comes-first">Safety comes first</a></li><li><a href="#from-idea-to-object">From idea to object</a></li><li><a href="#common-materials">Common materials</a></li><li><a href="#slicer-settings-that-matter-first">Slicer settings that matter first</a></li><li><a href="#sources-title">Sources and further reading</a></li></ol></nav></details></aside><article class="prose"><p>Fused filament fabrication (FFF, often called FDM) builds an object by melting plastic filament and laying it down one thin layer at a time. Other methods, such as resin printing, have different and often stricter safety needs.</p>
+
+<h2 id="safety-comes-first">Safety comes first</h2>
+<p>Printing heats plastic, which can release ultrafine particles and volatile organic compounds. The US National Institute for Occupational Safety and Health (NIOSH) recommends controls such as ventilated enclosures, local exhaust ventilation, sensible work rules and protective equipment.<sup class="cite">[<a href="#src-niosh-3dp" aria-label="Source 1">1</a>]</sup></p>
+<ul>
+  <li>Print in a well-ventilated space, preferably in an enclosure designed to capture and exhaust emissions. Avoid printing in bedrooms.</li>
+  <li>The nozzle and bed are hot enough to burn. Keep hands, hair and loose items away from moving parts.</li>
+  <li>Use a printer with working safety features and keep its firmware current. Do not bypass temperature protection.</li>
+  <li>Place it on a stable, non-flammable surface, follow the maker’s guidance about supervision and have a working smoke alarm.</li>
+  <li>Take care with scrapers and cutters. Wear eye protection when removing supports.</li>
+</ul>
+<p>Schools and makerspaces should follow their own rules and read the full NIOSH guide.<sup class="cite">[<a href="#src-niosh-3dp" aria-label="Source 1">1</a>]</sup></p>
+
+<h2 id="from-idea-to-object">From idea to object</h2>
+<ol class="steps">
+  <li><strong>Model</strong> the part in CAD software, or find a model whose license allows your use.</li>
+  <li><strong>Export</strong> it, commonly as STL or 3MF.</li>
+  <li><strong>Slice</strong> it: the slicer turns the shape into layer-by-layer instructions (G-code) for your printer and material.</li>
+  <li><strong>Prepare</strong> the printer: clean build surface, correct profile, dry filament.</li>
+  <li><strong>Watch the first layer.</strong> Most failures start there.</li>
+  <li><strong>Cool and remove</strong> the part, then inspect and measure it.</li>
+</ol>
+
+<h2 id="common-materials">Common materials</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<caption>Starting points only. Use the temperatures on your spool and your printer’s profile.</caption>
+<thead><tr><th scope="col">Material</th><th scope="col">Typical nozzle</th><th scope="col">Strengths</th><th scope="col">Watch out for</th></tr></thead>
+<tbody>
+<tr><th scope="row">PLA</th><td>about 190–230 °C</td><td>Easy to print, stiff, good for models.</td><td>Softens in hot places such as a parked car.</td></tr>
+<tr><th scope="row">PETG</th><td>about 230–260 °C</td><td>Tougher and more heat resistant than PLA.</td><td>Stringing; can bond too strongly to some build surfaces.</td></tr>
+<tr><th scope="row">ABS / ASA</th><td>about 230–270 °C</td><td>Heat resistant; ASA suits outdoor use.</td><td>Warping; needs an enclosure and good fume control.</td></tr>
+<tr><th scope="row">TPU</th><td>about 210–240 °C</td><td>Flexible.</td><td>Slow printing; not every extruder handles it.</td></tr>
+</tbody>
+</table></div>
+<p>The Prusa material guide compares more options.<sup class="cite">[<a href="#src-prusa-materials" aria-label="Source 2">2</a>]</sup> Printed parts are not automatically safe for food, medical or protective use.</p>
+
+<h2 id="slicer-settings-that-matter-first">Slicer settings that matter first</h2>
+<ul>
+  <li><strong>Layer height:</strong> thinner layers look smoother but take longer.</li>
+  <li><strong>Walls (perimeters):</strong> adding walls often strengthens a part more efficiently than adding infill.</li>
+  <li><strong>Infill:</strong> the internal pattern; 10–25% is a common starting range for non-structural parts.</li>
+  <li><strong>Supports:</strong> temporary structures under steep overhangs.</li>
+  <li><strong>Brim:</strong> a flat border that helps small or tall parts stay attached.</li>
+</ul>
+<p>Estimate material and cost with the <a href='/tools#filament'>filament estimator</a>. Then read <a href='/engineering/design-for-printing'>design for printing</a>.</p>
+<section class="sources" aria-labelledby="sources-title"><h2 id="sources-title">Sources and further reading</h2><ol><li id="src-niosh-3dp"><a href="https://www.cdc.gov/niosh/docs/2024-103/default.html" rel="noopener">Approaches to Safe 3D Printing (NIOSH publication 2024-103, November 2023)<span class="ext" aria-hidden="true"> ↗</span></a>. National Institute for Occupational Safety and Health.</li><li id="src-prusa-materials"><a href="https://help.prusa3d.com/filament-material-guide" rel="noopener">Filament material guide<span class="ext" aria-hidden="true"> ↗</span></a>. Prusa Research.</li></ol><p class="note">Links last checked <time datetime="2026-11-27">November 27, 2026</time>.</p></section><nav class="pager" aria-label="More guides"><a class='prev' href='/engineering/design-process'><span>Previous guide</span>The engineering design process</a><a class='next' href='/engineering/design-for-printing'><span>Next guide</span>Design for printing and fix failed prints</a></nav></article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-about"><img src="../assets/brand/logo-reversed.svg" alt="" width="413" height="96" loading="lazy">
+    <p><strong>Knowledge without barriers.</strong></p><p>OpenSTEM Initiative is an independent, student-led educational project. It is not a registered charity or company, and it is not affiliated with or endorsed by any organization it links to.</p></div>
+  <nav aria-label="Learn"><h2>Learn</h2><ul><li><a href='/library'>Resource library</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Learning tools</a></li><li><a href='/downloads'>Downloads</a></li></ul></nav><nav aria-label="Topics"><h2>Topics</h2><ul><li><a href='/hardware/'>Computer hardware</a></li><li><a href='/electronics/'>Electronics and ESP32</a></li><li><a href='/linux/'>Linux and homelab</a></li><li><a href='/engineering/'>Engineering and 3D printing</a></li></ul></nav><nav aria-label="The initiative"><h2>The initiative</h2><ul><li><a href='/about'>About</a></li><li><a href='/updates'>Updates and progress</a></li><li><a href='/sources'>Sources</a></li><li><a href='/brand'>Brand</a></li><li><a href='/privacy'>Privacy and accessibility</a></li></ul></nav>
+</div><div class="wrap footer-base"><p>© 2026 OpenSTEM Initiative. Version 1.0, updated <time datetime="2026-11-27">November 27, 2026</time>.</p>
+<p><a href="#top">Back to top</a></p></div></footer>
+</body>
+</html>

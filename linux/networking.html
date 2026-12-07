@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=421521de-0700-442a-8e84-ffbfe9a6e072
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta property="og:image" content="https://openstem-initiative.netlify.app/.netlify/og-image/9d67430e529f47f389d4de8f8e25aedf.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home networking basics | OpenSTEM Initiative</title>
+<meta name="description" content="IP addresses, routers, DNS, DHCP, ports and the first commands for finding network faults.">
+<meta name="theme-color" content="#0B2545">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenSTEM Initiative">
+<meta property="og:title" content="Home networking basics | OpenSTEM Initiative">
+<meta property="og:description" content="IP addresses, routers, DNS, DHCP, ports and the first commands for finding network faults.">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body id="top" class="layout-guide" data-root="../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="topbar"><div class="wrap"><p>Knowledge without barriers.</p><p>Independent student-led educational project</p></div></div>
+<header class="site-header"><div class="wrap">
+  <a class='brand' href='/'><img src="../assets/brand/logo.svg" alt="OpenSTEM Initiative home" width="413" height="96"></a>
+  <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <div class="site-menu" id="site-menu">
+    <form class="header-search" action="../search.html" method="get" role="search">
+      <label class="sr-only" for="header-q">Search this site</label>
+      <input type="search" id="header-q" name="q" placeholder="Search the site">
+      <button type="submit">Search</button>
+    </form>
+    <nav aria-label="Main"><ul><li><a href='/library'>Library</a></li><li><a href='/hardware/'>Hardware</a></li><li><a href='/electronics/'>Electronics</a></li><li><a aria-current='true' href='/linux/'>Linux</a></li><li><a href='/engineering/'>Engineering</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Tools</a></li><li><a href='/downloads'>Downloads</a></li><li><a href='/about'>About</a></li></ul></nav>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="page-head"><div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href='/'>Home</a></li><li><a href='/linux/'>Linux and Homelab</a></li><li aria-current="page">Home networking basics</li></ol></nav><h1>Home networking basics</h1><p class="lead">IP addresses, routers, DNS, DHCP, ports and the first commands for finding network faults.</p><p class="page-meta"><span>Beginner</span><span>2 min read</span><span>Last reviewed <time datetime="2026-11-27">November 27, 2026</time></span></p></div></div><div class="wrap with-toc"><aside class="toc"><details open><summary>On this page</summary><nav aria-label="On this page"><ol><li><a href="#the-cast-of-characters">The cast of characters</a></li><li><a href="#private-addresses">Private addresses</a></li><li><a href="#subnets-in-one-example">Subnets in one example</a></li><li><a href="#common-ports">Common ports</a></li><li><a href="#give-a-server-a-stable-address">Give a server a stable address</a></li><li><a href="#troubleshoot-from-near-to-far">Troubleshoot from near to far</a></li><li><a href="#basic-safety">Basic safety</a></li><li><a href="#sources-title">Sources and further reading</a></li></ol></nav></details></aside><article class="prose"><p>Before running a server, it helps to know how devices at home find each other. Only scan or test networks and devices that you own or have permission to examine.</p>
+
+<h2 id="the-cast-of-characters">The cast of characters</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead>
+<tbody>
+<tr><th scope="row">Router</th><td>Connects your local network to your internet provider’s network.</td></tr>
+<tr><th scope="row">Switch</th><td>Joins wired devices on the same local network.</td></tr>
+<tr><th scope="row">Access point</th><td>Provides Wi-Fi. Home routers often combine all three.</td></tr>
+<tr><th scope="row">IP address</th><td>A number that identifies a network interface.</td></tr>
+<tr><th scope="row">DHCP</th><td>Hands out addresses and settings automatically.</td></tr>
+<tr><th scope="row">DNS</th><td>Turns names such as <code>example.org</code> into addresses.</td></tr>
+<tr><th scope="row">Port</th><td>A number that identifies a service on a device.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="private-addresses">Private addresses</h2>
+<p>Three IPv4 ranges are reserved for private networks:<sup class="cite">[<a href="#src-rfc1918" aria-label="Source 1">1</a>]</sup></p>
+<ul>
+  <li><code>10.0.0.0</code> to <code>10.255.255.255</code></li>
+  <li><code>172.16.0.0</code> to <code>172.31.255.255</code></li>
+  <li><code>192.168.0.0</code> to <code>192.168.255.255</code></li>
+</ul>
+<p>Your router usually translates between these and its public address (network address translation, NAT). The address <code>127.0.0.1</code> means “this computer”.<sup class="cite">[<a href="#src-iana-special" aria-label="Source 2">2</a>]</sup></p>
+
+<h2 id="subnets-in-one-example">Subnets in one example</h2>
+<p>In <code>192.168.1.25/24</code>, the <code>/24</code> says the first 24 bits identify the network. Here the network is <code>192.168.1.0</code>, the last address <code>192.168.1.255</code> is the broadcast address, and devices use addresses in between. Practice binary with the <a href='/tools#base'>number converter</a>.</p>
+
+<h2 id="common-ports">Common ports</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead><tr><th scope="col">Port</th><th scope="col">Usual service</th></tr></thead>
+<tbody>
+<tr><td>22</td><td>SSH (secure remote login)</td></tr>
+<tr><td>53</td><td>DNS</td></tr>
+<tr><td>80</td><td>HTTP (web, not encrypted)</td></tr>
+<tr><td>443</td><td>HTTPS (encrypted web)</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="give-a-server-a-stable-address">Give a server a stable address</h2>
+<p>The simplest method is a <strong>DHCP reservation</strong>: in your router’s settings, tie an address to the server’s hardware (MAC) address. Ask whoever manages the network before changing router settings.</p>
+
+<h2 id="troubleshoot-from-near-to-far">Troubleshoot from near to far</h2>
+<pre><code>ip address                 # 1. Do I have an address?
+ip route                   # 2. Which router (default gateway) do I use?
+ping -c 4 192.168.1.1      # 3. Can I reach the router? (use your gateway)
+ping -c 4 1.1.1.1          # 4. Can I reach an outside address?
+getent hosts example.org   # 5. Does name lookup work?
+ss -tln                    # Which TCP ports is this computer listening on?</code></pre>
+<p>If step 4 works but step 5 fails, suspect DNS. Some networks block ping, so a missing reply is a clue, not proof.</p>
+
+<h2 id="basic-safety">Basic safety</h2>
+<ul>
+  <li>Change the router’s default administrator password and install its updates.</li>
+  <li>Use current Wi-Fi security (WPA3, or WPA2 with a strong passphrase).</li>
+  <li>Do not forward ports from the internet to home devices until you understand the risks.</li>
+</ul>
+<section class="sources" aria-labelledby="sources-title"><h2 id="sources-title">Sources and further reading</h2><ol><li id="src-rfc1918"><a href="https://www.rfc-editor.org/info/rfc1918/" rel="noopener">RFC 1918: Address allocation for private internets<span class="ext" aria-hidden="true"> ↗</span></a>. Internet Engineering Task Force (RFC Editor).</li><li id="src-iana-special"><a href="https://www.iana.org/assignments/iana-ipv4-special-registry" rel="noopener">IPv4 special-purpose address registry<span class="ext" aria-hidden="true"> ↗</span></a>. Internet Assigned Numbers Authority (IANA).</li></ol><p class="note">Links last checked <time datetime="2026-11-27">November 27, 2026</time>.</p></section><nav class="pager" aria-label="More guides"><a class='prev' href='/linux/command-line'><span>Previous guide</span>The Linux command line</a><a class='next' href='/linux/homelab'><span>Next guide</span>Build your first homelab</a></nav></article></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-about"><img src="../assets/brand/logo-reversed.svg" alt="" width="413" height="96" loading="lazy">
+    <p><strong>Knowledge without barriers.</strong></p><p>OpenSTEM Initiative is an independent, student-led educational project. It is not a registered charity or company, and it is not affiliated with or endorsed by any organization it links to.</p></div>
+  <nav aria-label="Learn"><h2>Learn</h2><ul><li><a href='/library'>Resource library</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Learning tools</a></li><li><a href='/downloads'>Downloads</a></li></ul></nav><nav aria-label="Topics"><h2>Topics</h2><ul><li><a href='/hardware/'>Computer hardware</a></li><li><a href='/electronics/'>Electronics and ESP32</a></li><li><a href='/linux/'>Linux and homelab</a></li><li><a href='/engineering/'>Engineering and 3D printing</a></li></ul></nav><nav aria-label="The initiative"><h2>The initiative</h2><ul><li><a href='/about'>About</a></li><li><a href='/updates'>Updates and progress</a></li><li><a href='/sources'>Sources</a></li><li><a href='/brand'>Brand</a></li><li><a href='/privacy'>Privacy and accessibility</a></li></ul></nav>
+</div><div class="wrap footer-base"><p>© 2026 OpenSTEM Initiative. Version 1.0, updated <time datetime="2026-11-27">November 27, 2026</time>.</p>
+<p><a href="#top">Back to top</a></p></div></footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Reconstructed from the live site's HTTP response headers on 2026-12-07
+# (America/New_York). The original _headers / netlify.toml could not be
+# downloaded from the public site. The current production deploy reports
+# "2 header rules processed"; this file uses a single /* block that matches
+# the custom security headers served on every path.
+/*
+  Content-Security-Policy: default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; object-src 'none'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' 'sha256-dD3vZVD8L4VEnrGqXpHqMJRuH8bU0FVKPNM772djGg4='; style-src 'self' 'sha256-AsMTjcUfwOX0HLlLByf7jYI0/ImmQcjMsdhZr95cLW8='; img-src 'self'; manifest-src 'self'
+  Permissions-Policy: camera=(), geolocation=(), microphone=(), payment=(), usb=()
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY

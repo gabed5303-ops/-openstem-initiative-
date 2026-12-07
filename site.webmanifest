@@ -1,0 +1,22 @@
+{
+  "name": "OpenSTEM Initiative",
+  "short_name": "OpenSTEM",
+  "description": "Free, beginner-friendly STEM and technology guides, quizzes, tools and downloads from an independent student-led educational project.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#0B2545",
+  "icons": [
+    {
+      "src": "assets/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
