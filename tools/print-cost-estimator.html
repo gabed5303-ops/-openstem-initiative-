@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=421521de-0700-442a-8e84-ffbfe9a6e072
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta property="og:image" content="https://openstem-initiative.netlify.app/.netlify/og-image/9d67430e529f47f389d4de8f8e25aedf.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D print cost and time estimator | OpenSTEM Initiative</title>
+<meta name="description" content="Estimate filament use, print time, electricity and total cost of a 3D print.">
+<meta name="theme-color" content="#0B2545">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenSTEM Initiative">
+<meta property="og:title" content="3D print cost and time estimator | OpenSTEM Initiative">
+<meta property="og:description" content="Estimate filament use, print time, electricity and total cost of a 3D print.">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/print-cost-estimator.js" defer></script>
+</head>
+<body id="top" class="layout-page tool-page" data-root="../">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="topbar"><div class="wrap"><p>Knowledge without barriers.</p><p>Independent student-led educational project</p></div></div>
+<header class="site-header"><div class="wrap">
+  <a class='brand' href='/'><img src="../assets/brand/logo.svg" alt="OpenSTEM Initiative home" width="413" height="96"></a>
+  <button type="button" class="menu-button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <div class="site-menu" id="site-menu">
+    <form class="header-search" action="../search.html" method="get" role="search">
+      <label class="sr-only" for="header-q">Search this site</label>
+      <input type="search" id="header-q" name="q" placeholder="Search the site">
+      <button type="submit">Search</button>
+    </form>
+    <nav aria-label="Main"><ul><li><a href='/library'>Library</a></li><li><a href='/hardware/'>Hardware</a></li><li><a href='/electronics/'>Electronics</a></li><li><a href='/linux/'>Linux</a></li><li><a href='/engineering/'>Engineering</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a aria-current='page' href='/tools'>Tools</a></li><li><a href='/downloads'>Downloads</a></li><li><a href='/about'>About</a></li></ul></nav>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="page-head"><div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href='/'>Home</a></li><li><a href='/tools'>Learning tools</a></li><li aria-current="page">3D print cost and time estimator</li></ol></nav><h1>3D print cost and time estimator</h1><p class="lead">Estimate what a print will cost and roughly how long it will take. Use your slicer's numbers when you have them. Otherwise this gives a rough guess.</p></div></div>
+<div class="wrap content">
+<noscript><div class="callout"><p>This tool needs JavaScript. Nothing is sent anywhere: the calculation happens in your browser, and the guides still explain the ideas in words.</p></div></noscript>
+<form id="est-form" novalidate>
+<p class="callout safety" style="margin-top:0"><span class="label">Example values</span>The numbers already in the boxes are examples to show how the tool works. Replace them with your own filament price, printer power and electricity price.</p>
+<div class="tool-grid">
+<section class="panel" aria-labelledby="s1">
+<h2 id="s1">1. Filament</h2>
+<fieldset>
+<legend>How do you know how much plastic the part uses?</legend>
+<div class="radio-row">
+<label><input type="radio" name="weightMode" value="grams" checked> Weight from my slicer</label>
+<label><input type="radio" name="weightMode" value="volume"> Estimate from volume</label>
+</div>
+</fieldset>
+<div id="grams-fields" class="tool-fields">
+<div class="field"><label for="grams">Part weight (g)</label><input id="grams" type="number" inputmode="decimal" min="0" step="any" value="25"><span class="hint">Shown by most slicers after slicing</span></div>
+</div>
+<div id="volume-fields" class="tool-fields" hidden>
+<div class="field"><label for="volumeCm3">Model volume (cm³)</label><input id="volumeCm3" type="number" inputmode="decimal" min="0" step="any" value="30"><span class="hint">From your CAD or slicer</span></div>
+<div class="field"><label for="fillPct">Share that becomes plastic (%)</label><input id="fillPct" type="number" inputmode="decimal" min="1" step="any" value="100"><span class="hint">Slicers report the real weight, so prefer that. Use 100 only for solid parts.</span></div>
+</div>
+<div class="tool-fields">
+<div class="field"><label for="material">Material</label><select id="material"></select><span class="hint">Typical density, which varies by brand. Check your spool.</span></div>
+<div class="field"><label for="density">Density override (g/cm³)</label><input id="density" type="number" inputmode="decimal" min="0" step="any" value=""><span class="hint">Optional</span></div>
+</div>
+<div class="tool-fields">
+<div class="field"><label for="extraPct">Extra for supports, brim, purge or a failed bit (%)</label><input id="extraPct" type="number" inputmode="decimal" min="0" step="any" value="10"><span class="hint">A planning allowance. Set 0 if the slicer weight already includes it.</span></div>
+</div>
+<div class="tool-fields">
+<div class="field"><label for="spoolPrice">Spool price</label><input id="spoolPrice" type="number" inputmode="decimal" min="0" step="any" value="20"></div>
+<div class="field"><label for="spoolGrams">Spool weight (g)</label><input id="spoolGrams" type="number" inputmode="decimal" min="1" step="any" value="1000"><span class="hint">Filament only, not the reel</span></div>
+</div>
+<div class="tool-fields">
+<div class="field"><label for="currency">Currency symbol</label><input id="currency" type="text" value="$" maxlength="4" autocomplete="off"></div>
+<div class="field"><label for="qty">Number of parts</label><input id="qty" type="number" inputmode="decimal" min="1" step="1" value="1"></div>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="s2">
+<h2 id="s2">2. Time and electricity</h2>
+<fieldset>
+<legend>How do you know the print time?</legend>
+<div class="radio-row">
+<label><input type="radio" name="timeMode" value="known" checked> Time from my slicer</label>
+<label><input type="radio" name="timeMode" value="estimate"> Rough guess from speed</label>
+</div>
+</fieldset>
+<div id="known-fields" class="tool-fields">
+<div class="field"><label for="hours">Hours</label><input id="hours" type="number" inputmode="decimal" min="0" step="1" value="2"></div>
+<div class="field"><label for="minutes">Minutes</label><input id="minutes" type="number" inputmode="decimal" min="0" step="1" value="30"></div>
+</div>
+<div id="estimate-fields" hidden>
+<div class="tool-fields">
+<div class="field"><label for="speed">Print speed (mm/s)</label><input id="speed" type="number" inputmode="decimal" min="0" step="any" value="50"><span class="hint">Average speed for the main walls and infill</span></div>
+<div class="field"><label for="lineWidth">Line width (mm)</label><input id="lineWidth" type="number" inputmode="decimal" min="0" step="any" value="0.4"><span class="hint">Often close to the nozzle diameter</span></div>
+<div class="field"><label for="layerHeight">Layer height (mm)</label><input id="layerHeight" type="number" inputmode="decimal" min="0" step="any" value="0.2"></div>
+</div>
+<div class="tool-fields">
+<div class="field"><label for="overhead">Overhead factor (×)</label><input id="overhead" type="number" inputmode="decimal" min="1" step="any" value="1.5"><span class="hint">Covers travel moves, acceleration, retractions and slow first layers. This is a guess: compare with a slicer estimate and adjust.</span></div>
+<div class="field"><label for="warmupMin">Heat-up time (min)</label><input id="warmupMin" type="number" inputmode="decimal" min="0" step="any" value="5"></div>
+</div>
+</div>
+<div class="tool-fields">
+<div class="field"><label for="watts">Printer average power (W)</label><input id="watts" type="number" inputmode="decimal" min="0" step="any" value="100"><span class="hint">Measure with a plug-in power meter if you can. Heated beds and enclosures use more.</span></div>
+<div class="field"><label for="kwhPrice">Electricity price per kWh</label><input id="kwhPrice" type="number" inputmode="decimal" min="0" step="any" value="0.15"><span class="hint">On your electricity bill</span></div>
+</div>
+</section>
+</div>
+<div class="actions no-print"><button type="button" class="button secondary" data-print>Print this estimate</button></div>
+</form>
+
+<section aria-labelledby="r-h">
+<h2 id="r-h">Estimate</h2>
+<output class="result big" id="out" aria-live="polite"></output>
+<div id="breakdown-wrap">
+<h3>Breakdown</h3>
+<div class="table-wrap"><table><tbody id="breakdown"></tbody></table></div>
+<p class="hint" id="time-note"></p>
+</div>
+</section>
+
+<div class="callout">
+<span class="label">How the estimate works</span>
+<ul>
+<li>Weight in grams = volume (cm³) × share that becomes plastic × density (g/cm³).</li>
+<li>Filament cost = grams (with the extra allowance) ÷ spool grams × spool price.</li>
+<li>Rough time = plastic volume (mm³) ÷ flow rate (mm³/s) × overhead factor, plus heat-up. Flow rate = speed × line width × layer height.</li>
+<li>Electricity = power (W) × hours ÷ 1000 × price per kWh.</li>
+</ul>
+<p>Limits: this does not include printer wear, your time, nozzles, bed adhesive, post-processing or the hotend's maximum flow rate. Real prints can be much slower than the rough guess when a part has many small features. A slicer's own estimate is better whenever you have one.</p>
+</div>
+<p>Learn more: <a href="/engineering/3d-printing">3D printing basics and safety</a>.</p>
+
+<nav class="pager" aria-label="More tools"><a class='prev' href='/tools'><span>Learning tools</span>All calculators and tools</a><a class='next' href='/tools/progress-tracker'><span>Next tool</span>Guide progress tracker</a></nav>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-about"><img src="../assets/brand/logo-reversed.svg" alt="" width="413" height="96" loading="lazy">
+    <p><strong>Knowledge without barriers.</strong></p><p>OpenSTEM Initiative is an independent, student-led educational project. It is not a registered charity or company, and it is not affiliated with or endorsed by any organization it links to.</p></div>
+  <nav aria-label="Learn"><h2>Learn</h2><ul><li><a href='/library'>Resource library</a></li><li><a href='/quizzes'>Quizzes</a></li><li><a href='/tools'>Learning tools</a></li><li><a href='/downloads'>Downloads</a></li></ul></nav><nav aria-label="Topics"><h2>Topics</h2><ul><li><a href='/hardware/'>Computer hardware</a></li><li><a href='/electronics/'>Electronics and ESP32</a></li><li><a href='/linux/'>Linux and homelab</a></li><li><a href='/engineering/'>Engineering and 3D printing</a></li></ul></nav><nav aria-label="The initiative"><h2>The initiative</h2><ul><li><a href='/about'>About</a></li><li><a href='/updates'>Updates and progress</a></li><li><a href='/sources'>Sources</a></li><li><a href='/brand'>Brand</a></li><li><a href='/privacy'>Privacy and accessibility</a></li></ul></nav>
+</div><div class="wrap footer-base"><p>© 2026 OpenSTEM Initiative. Version 1.0, updated <time datetime="2026-11-27">November 27, 2026</time>.</p>
+<p><a href="#top">Back to top</a></p></div></footer>
+</body>
+</html>
